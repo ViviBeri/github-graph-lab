@@ -56,4 +56,4 @@ Use [PROGRESS.md](PROGRESS.md) to record real contribution evidence and verify a
 
 ## Official documentation
 
-[GitHub profile achievements](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#achievements)
+[GitHub profile achievements](https://docs.github.com/en/account-and-profile/reference/profile-reference)
