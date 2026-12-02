@@ -4,6 +4,17 @@ A visual and practical learning reference for GitHub profile achievements, inspi
 
 The gallery uses original practice illustrations created for this repository. They are **not official GitHub achievement artwork** and do not indicate that an achievement has been earned.
 
+## Interactive website
+
+The responsive catalogue is maintained in [site/](site/). It includes:
+
+- Search across achievement names, descriptions, and keywords.
+- Filters for achievement references, historical entries, and profile highlights.
+- Mobile-friendly cards and accessible status labels.
+- Original practice illustrations from [assets/badges/](assets/badges/).
+
+The GitHub Pages workflow deploys the site when changes reach `main`. The repository's Pages source must be set to **GitHub Actions** under Settings → Pages.
+
 ## Achievement gallery
 
 | Illustration | Achievement | Practice focus |
@@ -15,10 +26,10 @@ The gallery uses original practice illustrations created for this repository. Th
 | ![Galaxy Brain practice illustration](assets/badges/galaxy-brain.svg) | **Galaxy Brain** | Provide useful answers in GitHub Discussions. |
 | ![YOLO practice illustration](assets/badges/yolo.svg) | **YOLO** | Understand direct merge workflows and their review trade-offs. |
 | ![Public Sponsor practice illustration](assets/badges/public-sponsor.svg) | **Public Sponsor** | Support maintainers through GitHub Sponsors if you choose. |
-| ![Heart on Your Sleeve practice illustration](assets/badges/heart-on-your-sleeve.svg) | **Heart on Your Sleeve** | Participate constructively in the GitHub community. |
-| ![Open Sourcerer practice illustration](assets/badges/open-sourcerer.svg) | **Open Sourcerer** | Make meaningful contributions to open-source projects. |
+| ![Heart on Your Sleeve practice illustration](assets/badges/heart-on-your-sleeve.svg) | **Heart on Your Sleeve** | Verify whether this older community-listed entry remains available. |
+| ![Open Sourcerer practice illustration](assets/badges/open-sourcerer.svg) | **Open Sourcerer** | Verify whether this older community-listed entry remains available. |
 
-See **[ACHIEVEMENTS.md](ACHIEVEMENTS.md)** for eligibility notes, historical achievements, profile highlights, and reference progression.
+See **[ACHIEVEMENTS.md](ACHIEVEMENTS.md)** for eligibility notes, historical badges, profile highlights, and reference progression.
 
 ## Progress tracking
 
@@ -26,11 +37,13 @@ Use [PROGRESS.md](PROGRESS.md) to record real contribution evidence and verify a
 
 ## Repository structure
 
+- `site/` — responsive, searchable GitHub Pages catalogue.
 - `assets/badges/` — original decorative practice illustrations.
 - `ACHIEVEMENTS.md` — achievement catalogue and eligibility reference.
 - `PROGRESS.md` — personal practice and evidence tracker.
 - `CONTRIBUTING.md` — contribution standards.
 - `.github/workflows/markdown.yml` — Markdown lint checks.
+- `.github/workflows/pages.yml` — GitHub Pages deployment.
 
 ## Ground rules
 
