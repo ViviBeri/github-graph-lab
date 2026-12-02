@@ -22,8 +22,8 @@ Do not store passwords, access tokens, private correspondence, confidential issu
 | Galaxy Brain | | | No / Yes | |
 | YOLO | | | No / Yes | |
 | Public Sponsor | | | No / Yes | |
-| Heart on Your Sleeve (unverified) | | | No / Yes | |
-| Open Sourcerer (unverified) | | | No / Yes | |
+| Heart on Your Sleeve (experimental / reported disabled) | | | No / Yes | |
+| Open Sourcerer (experimental / reported disabled) | | | No / Yes | |
 
 ## General learning checklist
 
