@@ -26,7 +26,7 @@ The GitHub Pages workflow deploys the site when changes reach `main`. The reposi
 | ![Galaxy Brain practice illustration](assets/badges/galaxy-brain.svg) | **Galaxy Brain** | Provide useful answers in GitHub Discussions. |
 | ![YOLO practice illustration](assets/badges/yolo.svg) | **YOLO** | Understand direct merge workflows and their review trade-offs. |
 | ![Public Sponsor practice illustration](assets/badges/public-sponsor.svg) | **Public Sponsor** | Support maintainers through GitHub Sponsors if you choose. |
-| ![Heart on Your Sleeve practice illustration](assets/badges/heart-on-your-sleeve.svg) | **Heart on Your Sleeve** | Verify whether this older community-listed entry remains available. |
+| ![Heart on Your Sleeve practice illustration](assets/badges/heart-on-your-sleeve.svg) | **Heart on Your Sleeve** | Older community-listed entry; reported experimental/disabled in the cited community reference (2026-07-25). |
 | ![Open Sourcerer practice illustration](assets/badges/open-sourcerer.svg) | **Open Sourcerer** | Verify whether this older community-listed entry remains available. |
 
 See **[ACHIEVEMENTS.md](ACHIEVEMENTS.md)** for eligibility notes, historical badges, profile highlights, and reference progression.
