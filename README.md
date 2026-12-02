@@ -1,44 +1,37 @@
 # GitHub Achievement Practice
 
-A practical, ethical learning lab for understanding GitHub profile achievements and building the collaboration habits behind them.
+A visual and practical learning reference for GitHub profile achievements, inspired by the catalogue structure of [fenrir2608/badgeMaster](https://github.com/fenrir2608/badgeMaster).
 
-This repository is a guide and personal progress tracker. It does not award achievements, automate contribution activity, or guarantee that an action will qualify. GitHub controls achievement eligibility, counting, display, and badge levels.
+This project documents achievement types, progression, profile highlights, historical badges, and ethical ways to build the underlying collaboration skills. It does not award badges or automate activity.
 
-## Start here
+## Catalogue
 
-1. Read [the achievement guide](ACHIEVEMENTS.md) and check the current rules in [GitHub's official documentation](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference).
-2. Choose one practice activity that creates useful work.
-3. Complete it in a real repository you own or are authorized to contribute to.
-4. Record the evidence and outcome in [your progress tracker](PROGRESS.md).
-5. Review the result on your GitHub profile. Allow time for GitHub to update.
+See **[ACHIEVEMENTS.md](ACHIEVEMENTS.md)** for the achievement catalogue, reference progression, historical badges, profile highlights, eligibility guidance, and asset policy.
 
-## Learning path
+## Practice workflow
 
-| Stage | Practice | What you learn |
-| --- | --- | --- |
-| 1. Foundations | Create a repository, write useful documentation, and maintain focused commits | Repository and commit workflows |
-| 2. Collaboration | Open a meaningful pull request, review changes, and respond to feedback | Pull request lifecycle |
-| 3. Community | Answer questions with evidence and participate in technical discussions | Helpful, constructive participation |
-| 4. Maintenance | Improve tests, documentation, accessibility, or automation in a real project | Sustainable open-source contribution |
-| 5. Reflection | Record evidence and verify profile changes | Accurate achievement tracking |
+1. Choose a useful contribution or community activity.
+2. Make the contribution in a repository where you have permission.
+3. Keep evidence links to the actual issue, discussion, pull request, or repository.
+4. Update [PROGRESS.md](PROGRESS.md).
+5. Verify any awarded badge on your GitHub profile and against the official rules.
 
-## Repository contents
+## Repository structure
 
-- [ACHIEVEMENTS.md](ACHIEVEMENTS.md) — achievement concepts, legitimate practice ideas, and verification notes.
-- [PROGRESS.md](PROGRESS.md) — a copyable checklist for tracking your own activity.
-- [CONTRIBUTING.md](CONTRIBUTING.md) — contribution workflow and review expectations.
-- [Markdown validation workflow](.github/workflows/markdown.yml) — checks Markdown formatting on pushes and pull requests.
+- `ACHIEVEMENTS.md` — visual-catalogue plan, achievement reference and verification.
+- `PROGRESS.md` — personal practice and evidence tracker.
+- `CONTRIBUTING.md` — contribution standards.
+- `.github/workflows/markdown.yml` — Markdown lint checks.
 
 ## Ground rules
 
-- Prefer useful work over activity counts.
-- Never create empty, duplicate, misleading, or low-value issues, commits, reviews, or pull requests to chase badges.
-- Do not ask others to create artificial collaboration activity or add inaccurate co-author attribution.
-- Follow each project's contribution policy and obtain permission before changing repositories you do not own.
-- Treat GitHub's current documentation and profile display as authoritative; achievement criteria can change.
+- Useful work comes before badge counts.
+- Never manufacture issues, reviews, commits, stars, or reactions.
+- Never add false co-author attribution.
+- Distinguish achievement badges from profile highlights and historical badges.
+- GitHub controls eligibility and can change requirements.
+- Do not redistribute third-party badge artwork without checking applicable rights.
 
-## Development
+## Official documentation
 
-Markdown files are checked by GitHub Actions. To preview changes, use GitHub's Markdown preview before merging.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the expected workflow.
+[GitHub profile achievements](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#achievements)
