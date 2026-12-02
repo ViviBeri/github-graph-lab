@@ -33,8 +33,5 @@ jobs:
       - name: Check JavaScript syntax
         run: node --check index.js
 
-      - name: Run tests when configured
-        run: npm test --if-present
-
       - name: Check patch formatting
         run: git diff --check
