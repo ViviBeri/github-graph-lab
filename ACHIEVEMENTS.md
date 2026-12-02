@@ -1,86 +1,62 @@
-# GitHub Achievement Practice Guide
+# GitHub Achievement Catalogue
 
-This guide explains profile achievements and suggests legitimate practice. GitHub determines eligibility and may change criteria, counting windows, or badge levels. Always verify current requirements in the [official profile achievements documentation](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#achievements).
+This catalogue is an educational reference for GitHub profile achievements. It separates current achievements, special profile highlights, and historical achievements that are no longer earnable.
 
-## Before you start
+**Important:** Achievement requirements and badge tiers can change. Verify current eligibility in [GitHub's official profile achievements documentation](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#achievements). The threshold figures below are historical/reference values from the community catalogue, not a guarantee of current eligibility or award.
 
-- Use your own account and repositories, or contribute where you have explicit permission.
-- Make work useful to the project and its users.
-- Do not manufacture activity, split trivial changes, exchange meaningless reviews, or add false co-author credits.
-- A completed exercise is not proof that GitHub will award an achievement.
+## Currently documented profile achievements
 
-## Achievement-oriented practice
+| Achievement | What it represents | Reference progression | Practice |
+| --- | --- | --- | --- |
+| Starstruck | A repository receives stars | Default → Bronze → Silver → Gold | Build and maintain a useful project. Never solicit artificial stars. |
+| Quickdraw | A qualifying issue or pull request is closed quickly | Default | Resolve a real issue or PR when appropriate; do not create disposable activity. |
+| Pair Extraordinaire | Genuine co-authored commits in merged pull requests | Default → Bronze → Silver → Gold | Collaborate on substantive shared work and attribute authorship accurately. |
+| Pull Shark | Pull requests merged | Default → Bronze → Silver → Gold | Submit focused, useful pull requests and respond to review. |
+| Galaxy Brain | Discussion answers accepted | Default → Bronze → Silver → Gold | Provide researched, actionable answers in relevant discussions. |
+| YOLO | A pull request merged without review | Default | Understand the implications; do not bypass review in shared or production work. |
+| Public Sponsor | Public GitHub Sponsors support | Default | Sponsor maintainers only when you genuinely wish and are able to. |
+| Heart On Your Sleeve | Reactions received on GitHub contributions | Default → Bronze → Silver → Gold | Participate constructively; do not exchange meaningless reactions. |
+| Open Sourcerer | Open-source contributions | Default → Bronze → Silver → Gold | Contribute meaningful changes to projects that accept contributions. |
 
-The examples below are learning exercises, not promises of eligibility.
+## Historical achievements
 
-### Quickdraw
+These are included for completeness, not as current goals.
 
-**Skill:** Responding promptly and constructively to an issue or pull request interaction.
+| Achievement | Historical context | Status |
+| --- | --- | --- |
+| Arctic Code Vault Contributor | Contributed to a repository selected for the 2020 GitHub Archive Program | No longer earnable |
+| Mars 2020 Contributor | Contributed code to a repository used in the Mars 2020 helicopter mission | Historical / no longer generally earnable |
 
-Practice by participating in a real project discussion where you can provide a useful answer or action. Do not post empty comments just to trigger activity.
+## Profile highlights
 
-### Pull Shark
+Highlights are not the same as achievement badges. They can represent programs, account status, or recognized work.
 
-**Skill:** Getting useful pull requests merged.
+| Highlight | Meaning |
+| --- | --- |
+| GitHub Pro | Subscription/product status |
+| Developer Program Member | Membership in the GitHub Developer Program |
+| Security Bug Bounty Hunter | Recognition through GitHub Security research |
+| GitHub Campus Expert | Participation in the Campus Experts program |
+| Security Advisory Credit | Accepted security advisory contribution |
 
-Practice by submitting a focused change with a clear problem statement, tests or evidence where appropriate, and a concise summary. Respond to review feedback and let maintainers decide whether to merge.
+Eligibility for highlights is governed by the relevant GitHub program, not by this repository.
 
-### YOLO
+## Visual asset policy
 
-**Skill:** Understanding direct pushes and their trade-offs.
+Badge artwork is GitHub-associated artwork and may have separate usage conditions. This repository currently documents names and progression without copying third-party artwork. Before adding images, obtain assets from an authorized source and retain all applicable attribution and license notices.
 
-Practice only in a repository you control. Learn branch protection, pull requests, and the consequences of bypassing review. Do not bypass protections in shared or production repositories to pursue an achievement.
+The reference project [fenrir2608/badgeMaster](https://github.com/fenrir2608/badgeMaster) organizes visual files under `Media/Badges/` and `Media/Highlights/`, with PNG variants and some skin-tone variants. Its repository includes an MIT license for its project content; that should not be treated as proof that every embedded GitHub badge graphic is independently licensed for redistribution.
 
-### Pair Extraordinaire
-
-**Skill:** Genuine collaboration and shared authorship.
-
-Work with another person on a change where both people make substantial contributions. Use GitHub's supported co-author attribution accurately and only with the other contributor's agreement. Never invent a co-author.
-
-### Galaxy Brain
-
-**Skill:** Providing answers that a community finds helpful.
-
-Answer questions in discussions where you have relevant knowledge. Include reproducible details, references, or tested solutions. Do not post speculative or copied answers.
-
-### Starstruck
-
-**Skill:** Building something that other people find useful.
-
-Focus on solving a real problem, writing clear documentation, and maintaining the project. Do not buy, exchange, or solicit artificial stars.
-
-### Public Sponsor
-
-**Skill:** Supporting open-source maintainers through GitHub Sponsors.
-
-If you choose to sponsor a maintainer, do so because you value their work and can afford it. Sponsorship is optional and should never be treated as a badge requirement.
-
-## Historical or time-limited achievements
-
-Some profile achievements have been tied to past events or programs. They may no longer be obtainable. Check GitHub's official documentation rather than relying on old tutorials or third-party badge lists.
-
-## Practice checklist
-
-- [ ] Read GitHub's current achievement documentation.
-- [ ] Choose a real project and identify a useful improvement.
-- [ ] Create a focused branch and make a reviewable change.
-- [ ] Open a pull request with context and evidence.
-- [ ] Review feedback and revise the change.
-- [ ] Participate constructively in a discussion or review when relevant.
-- [ ] Record links and outcomes in [PROGRESS.md](PROGRESS.md).
-- [ ] Check your profile after GitHub has had time to update.
-
-## Verification
+## How to verify your own profile
 
 1. Open your GitHub profile.
-2. Review the Achievements section, if displayed for your account.
-3. Compare the result with GitHub's current official documentation.
-4. Record the date and evidence in your tracker.
-5. If an expected achievement does not appear, re-check eligibility and visibility settings. Do not repeat activity blindly.
+2. Review the Achievements section and visibility settings.
+3. Compare displayed badges with GitHub's current documentation.
+4. Record only achievements actually displayed; distinguish practice completed from badge awarded.
+5. Do not infer award eligibility solely from counts in an old third-party table.
 
-## Further reading
+## References
 
-- [GitHub profile achievements](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#achievements)
-- [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
-- [About discussions](https://docs.github.com/en/discussions)
-- [GitHub Sponsors](https://docs.github.com/en/sponsors)
+- [GitHub: Profile achievements](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#achievements)
+- [GitHub: Profile settings](https://github.com/settings)
+- [Reference catalogue: badgeMaster](https://github.com/fenrir2608/badgeMaster)
