@@ -13,7 +13,7 @@ Copy this file into your own notes or maintain it in your personal fork. Do not 
 
 | Date | Repository / discussion | Useful work completed | Evidence link | Outcome |
 | --- | --- | --- | --- | --- |
-| YYYY-MM-DD | owner/repository | Describe the real change | https://github.com/... | Pending / Completed |
+| YYYY-MM-DD | owner/repository | Describe the real change | [Evidence link](https://github.com/) | Pending / Completed |
 
 ## Learning checklist
 
