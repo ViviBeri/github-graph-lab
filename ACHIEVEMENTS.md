@@ -4,7 +4,7 @@ This catalogue is an educational reference. It separates community-listed achiev
 
 The illustrations in [assets/badges/](assets/badges/) are original decorative practice graphics. They are not official GitHub artwork and are not evidence of an awarded achievement.
 
-**Eligibility note:** GitHub's public profile-contributions reference explains profile visibility but does not provide a complete, authoritative threshold table for every achievement. Use the Achievements section on your own profile and current GitHub announcements as the source of truth. Older third-party catalogues and tier tables may be stale.
+**Eligibility note:** GitHub documents how achievements appear on profiles, but it does not maintain a complete public threshold table for every achievement. Use the Achievements section on your own profile and current GitHub announcements as the source of truth. For community-observed status, see the [GitHub Achievement reference](https://github.com/SharmARohitt/Github-Achievement), last verified there on July 25, 2026; it identifies Heart On Your Sleeve and Open Sourcerer as experimental/disabled, not publicly earnable. This is community research, not an official GitHub guarantee.
 
 ## Achievement references
 
@@ -52,7 +52,7 @@ Eligibility for highlights is governed by the relevant GitHub program, not by th
 
 ## Reference progression
 
-Older third-party catalogues have documented Default, Bronze, Silver, and Gold levels for some achievements. This project does not publish numerical thresholds because the official public reference does not provide a complete current threshold table. Treat historical tier lists as unverified context, not eligibility rules.
+Older third-party catalogues have documented Default, Bronze, Silver, and Gold levels for some achievements. This project does not publish numerical thresholds because GitHub does not provide a complete official current threshold table. Treat historical tier lists as unverified context, not eligibility rules.
 
 The original practice illustrations intentionally do not imitate GitHub's official tier or skin-tone artwork.
 
@@ -76,6 +76,6 @@ This project therefore uses original, clearly labelled practice illustrations ra
 
 ## References
 
-- [GitHub: Profile contributions and achievements visibility](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#achievements)
+- [GitHub: Profile contributions and achievements visibility](https://docs.github.com/en/account-and-profile/reference/profile-reference)
 - [GitHub: Profile settings](https://github.com/settings)
 - [Reference catalogue: badgeMaster](https://github.com/fenrir2608/badgeMaster)
