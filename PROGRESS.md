@@ -1,40 +1,42 @@
 # Personal GitHub Achievement Practice Tracker
 
-Copy this file into your own notes or maintain it in your personal fork. Do not record private information or another contributor's details without permission.
+Record real work and verified results. Practice completed is not the same as an achievement awarded.
 
 ## Profile review
 
-- GitHub profile URL:
+- Profile URL:
 - Review date:
-- Achievement(s) currently displayed:
 - Official documentation checked:
+- Achievements currently displayed:
 
-## Practice log
+## Achievement evidence
 
-| Date | Repository / discussion | Useful work completed | Evidence link | Outcome |
+| Achievement | Useful activity completed | Evidence URL | Badge visible on profile? | Verified date |
 | --- | --- | --- | --- | --- |
-| YYYY-MM-DD | owner/repository | Describe the real change | [Evidence link](https://github.com/) | Pending / Completed |
+| Starstruck | | | No / Yes | |
+| Quickdraw | | | No / Yes | |
+| Pair Extraordinaire | | | No / Yes | |
+| Pull Shark | | | No / Yes | |
+| Galaxy Brain | | | No / Yes | |
+| YOLO | | | No / Yes | |
+| Public Sponsor | | | No / Yes | |
+| Heart On Your Sleeve | | | No / Yes | |
+| Open Sourcerer | | | No / Yes | |
 
-## Learning checklist
+## General learning checklist
 
-- [ ] Understand GitHub's current achievement rules.
-- [ ] Make a useful contribution in a repository I am authorized to change.
+- [ ] Read current GitHub achievement documentation.
+- [ ] Make a substantive contribution.
 - [ ] Open and complete a focused pull request.
 - [ ] Review another contributor's work constructively.
-- [ ] Collaborate with accurate attribution when genuine shared authorship applies.
-- [ ] Contribute a well-supported answer to a relevant discussion.
-- [ ] Review profile achievements and record verified results.
+- [ ] Collaborate with accurate co-author attribution when genuine.
+- [ ] Answer a relevant discussion with evidence.
+- [ ] Check profile display and record verified outcomes.
 
-## Reflection
+## Integrity review
 
-- What problem did the contribution solve?
-- What did I learn about GitHub collaboration?
-- What feedback did I receive?
-- What should I improve in the next contribution?
-
-## Integrity check
-
-- [ ] Every recorded contribution is genuine.
-- [ ] Evidence links point to real work.
-- [ ] No artificial activity or inaccurate attribution was used.
-- [ ] I understand that completing an exercise does not guarantee an achievement.
+- [ ] Evidence links represent real activity.
+- [ ] No artificial activity was used.
+- [ ] Co-author attribution is accurate and consented.
+- [ ] Historical badges are not treated as currently obtainable.
+- [ ] Badge artwork has not been redistributed without appropriate rights.
