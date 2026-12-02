@@ -75,7 +75,7 @@ function render() {
   const query = search.value.trim().toLowerCase();
   const filtered = entries.filter((entry) => {
     const matchesFilter = activeFilter === "all" || entry.kind === activeFilter;
-    const haystack = `${entry.name} ${entry.summary} ${entry.status} ${entry.keywords}`.toLowerCase();
+    const haystack = `${entry.name} ${entry.summary} ${entry.status} ${labels[entry.kind]} ${entry.keywords}`.toLowerCase();
     return matchesFilter && haystack.includes(query);
   });
 
