@@ -1,0 +1,37 @@
+name: Markdown validation
+
+on:
+  push:
+    branches: [main, 'feat/achievement-learning-platform']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: markdown-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  markdown:
+    name: Lint Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate Markdown
+        run: npx --yes markdownlint-cli2@0.17.2 "**/*.md"
+
+      - name: Validate catalogue JavaScript
+        run: node --check site/app.js
+
+      - name: Verify site assets
+        run: test -s site/index.html && test -s site/styles.css && test -s site/app.js && test -s assets/badges/public-sponsor.svg
