@@ -6,8 +6,8 @@ const entries = [
   { name: "Galaxy Brain", kind: "achievement", image: "galaxy-brain.svg", summary: "Recognises accepted answers in GitHub Discussions.", status: "Check current GitHub eligibility", caution: false, keywords: "discussion answer accepted" },
   { name: "YOLO", kind: "achievement", image: "yolo.svg", summary: "Associated with a pull request merged without review.", status: "Understand the review trade-off", caution: true, keywords: "merge review pull request" },
   { name: "Public Sponsor", kind: "achievement", image: "public-sponsor.svg", summary: "Associated with public support through GitHub Sponsors.", status: "Check current GitHub eligibility", caution: false, keywords: "sponsor sponsorship support" },
-  { name: "Heart on Your Sleeve", kind: "achievement", image: "heart-on-your-sleeve.svg", summary: "Appears in older community achievement catalogues.", status: "Experimental / disabled in community reference (2026-07-25)", caution: true, keywords: "heart reaction older community catalogue" },
-  { name: "Open Sourcerer", kind: "achievement", image: "open-sourcerer.svg", summary: "Appears in older community achievement catalogues.", status: "Experimental / verify availability", caution: true, keywords: "open source contributor older community catalogue" },
+  { name: "Heart on Your Sleeve", kind: "experimental", image: "heart-on-your-sleeve.svg", summary: "Appears in older community achievement catalogues.", status: "Reported disabled in community reference (2026-07-25)", caution: true, keywords: "heart reaction older community catalogue" },
+  { name: "Open Sourcerer", kind: "experimental", image: "open-sourcerer.svg", summary: "Appears in older community achievement catalogues.", status: "Reported disabled in community reference (2026-07-25)", caution: true, keywords: "open source contributor older community catalogue" },
   { name: "Arctic Code Vault Contributor", kind: "historical", summary: "Recognised contributions to repositories selected for the 2020 GitHub Archive Program.", status: "Historical — no longer earnable", caution: false, keywords: "archive vault 2020" },
   { name: "Mars 2020 Contributor", kind: "historical", summary: "Historical recognition connected with code used in the Mars 2020 helicopter mission.", status: "Historical — no longer generally earnable", caution: false, keywords: "mars helicopter perseverance" },
   { name: "GitHub Pro", kind: "highlight", summary: "A profile highlight associated with GitHub Pro subscription status.", status: "Profile highlight, not an achievement badge", caution: false, keywords: "subscription plan" },
@@ -26,6 +26,7 @@ let activeFilter = "all";
 
 const labels = {
   achievement: "Achievement reference",
+  experimental: "Experimental / disabled",
   historical: "Historical",
   highlight: "Profile highlight"
 };
