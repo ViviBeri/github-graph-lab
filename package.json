@@ -1,0 +1,27 @@
+{
+  "name": "achievement-practice",
+  "version": "1.0.0",
+  "description": "A visual and practical learning reference for GitHub profile achievements, inspired by the catalogue structure of [fenrir2608/badgeMaster](https://github.com/fenrir2608/badgeMaster).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ViviBeri/achievement-practice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ViviBeri/achievement-practice/issues"
+  },
+  "homepage": "https://github.com/ViviBeri/achievement-practice#readme",
+  "dependencies": {
+    "jsonfile": "^6.2.1",
+    "moment": "^2.31.0",
+    "random": "^5.5.1",
+    "simple-git": "^4.1.0"
+  }
+}
