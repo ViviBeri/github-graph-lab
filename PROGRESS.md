@@ -1,17 +1,19 @@
 # Personal GitHub Achievement Practice Tracker
 
-Record real work and verified results. Practice completed is not the same as an achievement awarded.
+Use this file as a personal template in your own fork or private copy. Record real work and verified results; practice completed is not the same as an achievement awarded.
+
+Do not store passwords, access tokens, private correspondence, confidential issue details, or personal information about other contributors. Add evidence links only when they are public and appropriate to share. Obtain consent before recording another person's identifying details or co-author information.
 
 ## Profile review
 
 - Profile URL:
 - Review date:
-- Official documentation checked:
+- GitHub guidance / announcement checked:
 - Achievements currently displayed:
 
 ## Achievement evidence
 
-| Achievement | Useful activity completed | Evidence URL | Badge visible on profile? | Verified date |
+| Achievement | Useful activity completed | Public evidence URL | Badge visible on profile? | Verified date |
 | --- | --- | --- | --- | --- |
 | Starstruck | | | No / Yes | |
 | Quickdraw | | | No / Yes | |
@@ -20,12 +22,12 @@ Record real work and verified results. Practice completed is not the same as an 
 | Galaxy Brain | | | No / Yes | |
 | YOLO | | | No / Yes | |
 | Public Sponsor | | | No / Yes | |
-| Heart On Your Sleeve | | | No / Yes | |
-| Open Sourcerer | | | No / Yes | |
+| Heart on Your Sleeve (unverified) | | | No / Yes | |
+| Open Sourcerer (unverified) | | | No / Yes | |
 
 ## General learning checklist
 
-- [ ] Read current GitHub achievement documentation.
+- [ ] Review current GitHub help documentation and announcements.
 - [ ] Make a substantive contribution.
 - [ ] Open and complete a focused pull request.
 - [ ] Review another contributor's work constructively.
@@ -35,8 +37,9 @@ Record real work and verified results. Practice completed is not the same as an 
 
 ## Integrity review
 
-- [ ] Evidence links represent real activity.
+- [ ] Evidence links represent real, public activity.
 - [ ] No artificial activity was used.
 - [ ] Co-author attribution is accurate and consented.
-- [ ] Historical badges are not treated as currently obtainable.
+- [ ] Historical or unverified entries are not treated as currently obtainable.
+- [ ] No private or unconsented third-party details are recorded.
 - [ ] Badge artwork has not been redistributed without appropriate rights.
