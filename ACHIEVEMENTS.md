@@ -1,14 +1,14 @@
 # GitHub Achievement Catalogue
 
-This catalogue is an educational reference for GitHub profile achievements. It separates current achievements, profile highlights, and historical achievements that are no longer earnable.
+This catalogue is an educational reference. It separates community-listed achievement entries that should be checked against the live account, experimental or older entries, profile highlights, and historical achievements.
 
 The illustrations in [assets/badges/](assets/badges/) are original decorative practice graphics. They are not official GitHub artwork and are not evidence of an awarded achievement.
 
-**Important:** Achievement requirements and badge tiers can change. Verify current eligibility in [GitHub's official profile achievements documentation](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#achievements). The progression labels below are reference information, not a guarantee of current eligibility or award.
+**Eligibility note:** GitHub's public profile-contributions reference explains profile visibility but does not provide a complete, authoritative threshold table for every achievement. Use the Achievements section on your own profile and current GitHub announcements as the source of truth. Older third-party catalogues and tier tables may be stale.
 
-## Achievement gallery
+## Achievement references
 
-| Illustration | Achievement | What it represents | Practice |
+| Illustration | Entry | Community-described meaning | Practice |
 | --- | --- | --- | --- |
 | ![Starstruck](assets/badges/starstruck.svg) | Starstruck | A repository receives stars | Build and maintain a useful project. Never solicit artificial stars. |
 | ![Quickdraw](assets/badges/quickdraw.svg) | Quickdraw | A qualifying issue or pull request is closed quickly | Resolve a real issue or PR when appropriate; do not create disposable activity. |
@@ -17,26 +17,17 @@ The illustrations in [assets/badges/](assets/badges/) are original decorative pr
 | ![Galaxy Brain](assets/badges/galaxy-brain.svg) | Galaxy Brain | Discussion answers accepted | Provide researched, actionable answers in relevant discussions. |
 | ![YOLO](assets/badges/yolo.svg) | YOLO | A pull request merged without review | Understand the implications; do not bypass review in shared or production work. |
 | ![Public Sponsor](assets/badges/public-sponsor.svg) | Public Sponsor | Public GitHub Sponsors support | Sponsor maintainers only when you genuinely wish and are able to. |
-| ![Heart on Your Sleeve](assets/badges/heart-on-your-sleeve.svg) | Heart on Your Sleeve | Reactions received on GitHub contributions | Participate constructively; do not exchange meaningless reactions. |
-| ![Open Sourcerer](assets/badges/open-sourcerer.svg) | Open Sourcerer | Open-source contributions | Contribute meaningful changes to projects that accept contributions. |
 
-## Reference progression
+These are community-described entries, not a guarantee that each is currently obtainable or that any particular action will trigger an award. Verify availability on GitHub before treating an entry as an active goal.
 
-Some achievements have historically used Default, Bronze, Silver, and Gold levels. Exact requirements and supported levels vary by achievement and can change. Do not treat this summary as a live threshold table.
+## Experimental and older community entries
 
-| Achievement | Historical/reference levels |
-| --- | --- |
-| Starstruck | Default, Bronze, Silver, Gold |
-| Pair Extraordinaire | Default, Bronze, Silver, Gold |
-| Pull Shark | Default, Bronze, Silver, Gold |
-| Galaxy Brain | Default, Bronze, Silver, Gold |
-| Heart On Your Sleeve | Default, Bronze, Silver, Gold |
-| Open Sourcerer | Default, Bronze, Silver, Gold |
-| Quickdraw | Default |
-| YOLO | Default |
-| Public Sponsor | Default |
+| Illustration | Entry | Note |
+| --- | --- | --- |
+| ![Heart on Your Sleeve](assets/badges/heart-on-your-sleeve.svg) | Heart on Your Sleeve | Appears in older community catalogues; current availability is unverified. |
+| ![Open Sourcerer](assets/badges/open-sourcerer.svg) | Open Sourcerer | Appears in older community catalogues; current availability is unverified. |
 
-The original practice illustrations intentionally do not imitate GitHub's official tier or skin-tone artwork.
+Do not present these entries as current or earnable without reliable, current confirmation from GitHub.
 
 ## Historical achievements
 
@@ -59,9 +50,15 @@ Highlights are not the same as achievement badges. They can represent programs, 
 
 Eligibility for highlights is governed by the relevant GitHub program, not by this repository.
 
+## Reference progression
+
+Older third-party catalogues have documented Default, Bronze, Silver, and Gold levels for some achievements. This project does not publish numerical thresholds because the official public reference does not provide a complete current threshold table. Treat historical tier lists as unverified context, not eligibility rules.
+
+The original practice illustrations intentionally do not imitate GitHub's official tier or skin-tone artwork.
+
 ## Skin-tone variants
 
-Some GitHub achievement artwork may vary with the account's emoji skin-tone preference. These variations are appearance choices, not separate achievements. Check [GitHub appearance settings](https://github.com/settings/appearance) and GitHub's current documentation. This repository does not reproduce official skin-tone assets.
+Some GitHub achievement artwork may vary with the account's emoji skin-tone preference. These variations are appearance choices, not separate achievements. Check [GitHub appearance settings](https://github.com/settings/appearance). This repository does not reproduce official skin-tone assets.
 
 ## Asset policy
 
@@ -71,14 +68,14 @@ This project therefore uses original, clearly labelled practice illustrations ra
 
 ## Verify your own profile
 
-1. Open your GitHub profile.
-2. Review the Achievements section and visibility settings.
-3. Compare displayed badges with GitHub's current documentation.
-4. Record only achievements actually displayed; distinguish practice completed from badge awarded.
-5. Do not infer eligibility solely from counts in old third-party tables.
+1. Open your GitHub profile and review the Achievements section.
+2. Check the current GitHub help documentation and announcements.
+3. Record only achievements actually displayed; distinguish practice completed from badge awarded.
+4. Do not infer eligibility solely from counts in old third-party tables.
+5. Keep personal tracking notes in your own fork or private copy. Do not record private information or personal details about other contributors without their consent.
 
 ## References
 
-- [GitHub: Profile achievements](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#achievements)
+- [GitHub: Profile contributions and achievements visibility](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference#achievements)
 - [GitHub: Profile settings](https://github.com/settings)
 - [Reference catalogue: badgeMaster](https://github.com/fenrir2608/badgeMaster)
