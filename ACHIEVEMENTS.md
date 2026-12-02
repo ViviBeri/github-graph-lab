@@ -24,10 +24,10 @@ These are community-described entries, not a guarantee that each is currently ob
 
 | Illustration | Entry | Note |
 | --- | --- | --- |
-| ![Heart on Your Sleeve](assets/badges/heart-on-your-sleeve.svg) | Heart on Your Sleeve | Appears in older community catalogues; current availability is unverified. |
+| ![Heart on Your Sleeve](assets/badges/heart-on-your-sleeve.svg) | Heart on Your Sleeve | Listed as experimental/disabled in the cited community reference (last verified July 25, 2026); not publicly earnable according to that source. This is not an official GitHub guarantee. |
 | ![Open Sourcerer](assets/badges/open-sourcerer.svg) | Open Sourcerer | Appears in older community catalogues; current availability is unverified. |
 
-Do not present these entries as current or earnable without reliable, current confirmation from GitHub.
+The cited community reference reports both entries as experimental/disabled and not publicly earnable. This is community research, not an official GitHub guarantee; recheck current GitHub documentation before making eligibility claims.
 
 ## Historical achievements
 
