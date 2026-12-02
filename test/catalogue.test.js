@@ -15,19 +15,19 @@ test("catalogue exposes search, result count, empty state, and all category filt
 });
 
 test("rendering uses safe text insertion and replaces stale result cards", () => {
-  assert.match(app, /heading\.textContent = entry\.name/);
-  assert.match(app, /description\.textContent = entry\.summary/);
-  assert.match(app, /status\.textContent = entry\.status/);
-  assert.match(app, /grid\.replaceChildren\(\.\.\.filtered\.map\(createCard\)\)/);
+  assert.ok(app.includes("heading.textContent = entry.name"));
+  assert.ok(app.includes("description.textContent = entry.summary"));
+  assert.ok(app.includes("status.textContent = entry.status"));
+  assert.ok(app.includes("grid.replaceChildren(...filtered.map(createCard))"));
 });
 
 test("search covers names, descriptions, status, labels, and keywords", () => {
-  assert.match(app, /const haystack = `${entry\.name} ${entry\.summary} ${entry\.status} ${labels\[entry\.kind\]} ${entry\.keywords}`/);
-  assert.match(app, /search\.addEventListener\("input", render\)/);
+  assert.ok(app.includes("const haystack = `${entry.name} ${entry.summary} ${entry.status} ${labels[entry.kind]} ${entry.keywords}`"));
+  assert.ok(app.includes('search.addEventListener("input", render)'));
 });
 
 test("empty search results are announced and the empty state is shown", () => {
-  assert.match(app, /count\.textContent = `${filtered\.length} of ${entries\.length} entries`/);
-  assert.match(app, /empty\.hidden = filtered\.length !== 0/);
-  assert.match(app, /grid\.hidden = filtered\.length === 0/);
+  assert.ok(app.includes("count.textContent = `${filtered.length} of ${entries.length} entries`"));
+  assert.ok(app.includes("empty.hidden = filtered.length !== 0"));
+  assert.ok(app.includes("grid.hidden = filtered.length === 0"));
 });
