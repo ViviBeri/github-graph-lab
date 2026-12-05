@@ -1,8 +1,8 @@
-name: Daily Repository Maintenance
+name: Daily Repository Health
 
 on:
   schedule:
-    # Runs at midnight India time (UTC 18:30).
+    # Midnight India time (UTC 18:30).
     - cron: "30 18 * * *"
   workflow_dispatch:
 
@@ -10,12 +10,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: daily-maintenance
+  group: daily-repository-health
   cancel-in-progress: false
 
 jobs:
-  validate:
-    name: Validate repository
+  health:
+    name: Audit and validate repository
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -27,7 +27,7 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: Install dependencies
+      - name: Install locked dependencies
         run: npm ci
 
       - name: Check JavaScript syntax
@@ -35,3 +35,61 @@ jobs:
 
       - name: Check patch formatting
         run: git diff --check
+
+      - name: Run real tests when present
+        shell: bash
+        run: |
+          TEST_SCRIPT="$(node -p "require('./package.json').scripts?.test || ''")"
+          if [[ -n "$TEST_SCRIPT" && "$TEST_SCRIPT" != *"no test specified"* ]] && { [[ -d test ]] || [[ -d tests ]] || find . -maxdepth 3 -type f \( -name '*.test.js' -o -name '*.spec.js' -o -name '*.test.mjs' -o -name '*.spec.mjs' \) -not -path './node_modules/*' | grep -q .; }; then
+            npm test
+          else
+            echo "No real test suite is configured; test execution skipped." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Capture dependency audit report
+        shell: bash
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+          const audit = JSON.parse(fs.readFileSync("npm-audit.json", "utf8"));
+          const counts = audit.metadata?.vulnerabilities ?? {};
+          const lines = [
+            "# Repository health report",
+            "",
+            "- Repository: " + process.env.GITHUB_REPOSITORY,
+            "- Commit: " + process.env.GITHUB_SHA,
+            "- Node.js: " + process.version,
+            "- Package: " + pkg.name + "@" + pkg.version,
+            "- Audit vulnerabilities: " + JSON.stringify(counts),
+            "- Test suite: " + ((pkg.scripts?.test && !pkg.scripts.test.includes("no test specified")) ? "configured (execution depends on test files)" : "not configured")
+          ];
+          fs.writeFileSync("health-report.md", lines.join("\n") + "\n");
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          NODE
+
+      - name: Fail on high or critical dependency vulnerabilities
+        run: npm audit --audit-level=high
+
+      - name: Upload repository health report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: repository-health-report
+          path: |
+            health-report.md
+            npm-audit.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Add failure notification summary
+        if: failure()
+        shell: bash
+        run: |
+          {
+            echo "## Repository health check failed"
+            echo ""
+            echo "Review the failed step and the repository-health-report artifact in this workflow run."
+            echo "GitHub Actions notifications follow the repository watch and notification settings."
+          } >> "$GITHUB_STEP_SUMMARY"
