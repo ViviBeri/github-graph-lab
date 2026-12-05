@@ -1,27 +1,26 @@
 {
-  "name": "achievement-practice",
+  "name": "github-graph-lab",
   "version": "1.0.0",
-  "description": "A visual and practical learning reference for GitHub profile achievements, inspired by the catalogue structure of [fenrir2608/badgeMaster](https://github.com/fenrir2608/badgeMaster).",
+  "description": "A controlled Node.js experiment for date-based Git commits and GitHub contribution graph visualization.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ViviBeri/achievement-practice.git"
+    "url": "git+https://github.com/ViviBeri/github-graph-lab.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/ViviBeri/achievement-practice/issues"
+    "url": "https://github.com/ViviBeri/github-graph-lab/issues"
   },
-  "homepage": "https://github.com/ViviBeri/achievement-practice#readme",
+  "homepage": "https://github.com/ViviBeri/github-graph-lab#readme",
   "dependencies": {
     "jsonfile": "^6.2.1",
     "moment": "^2.31.0",
-    "random": "^5.5.1",
     "simple-git": "^4.1.0"
   }
 }
