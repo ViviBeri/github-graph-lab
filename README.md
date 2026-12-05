@@ -1,59 +1,70 @@
-# GitHub Achievement Practice
+# GitHub Graph Lab
 
-A visual and practical learning reference for GitHub profile achievements, inspired by the catalogue structure of [fenrir2608/badgeMaster](https://github.com/fenrir2608/badgeMaster).
+A controlled Node.js experiment for generating date-based Git commits and studying how they appear in GitHub contribution graphs.
 
-The gallery uses original practice illustrations created for this repository. They are **not official GitHub achievement artwork** and do not indicate that an achievement has been earned.
+## Scope
 
-## Interactive website
+- Map dates to a 53-week contribution-grid coordinate system.
+- Preview planned contribution updates without changing the repository.
+- Create local, date-stamped commits that update only `data.json`.
+- Push a completed batch only when explicitly requested with `--push`.
+- Validate repository state before any commit operation.
 
-The responsive catalogue is maintained in [site/](site/). It includes:
+This project is an experimentation tool, not a contribution generator for misrepresenting work. Use it only with transparent, legitimate test data in a repository you control.
 
-- Search across achievement names, descriptions, and keywords.
-- Filters for achievement references, experimental entries, historical entries, and profile highlights.
-- Mobile-friendly cards and accessible status labels.
-- Original practice illustrations from [assets/badges/](assets/badges/).
+## Requirements
 
-The GitHub Pages workflow deploys the site when changes reach `main`. The repository's Pages source must be set to **GitHub Actions** under Settings → Pages.
+- Node.js 24 or later
+- npm
+- Git
 
-## Achievement gallery
+## Install
 
-| Illustration | Achievement | Practice focus |
-| --- | --- | --- |
-| ![Starstruck practice illustration](assets/badges/starstruck.svg) | **Starstruck** | Build a useful project that earns genuine community interest. |
-| ![Quickdraw practice illustration](assets/badges/quickdraw.svg) | **Quickdraw** | Respond constructively to a real issue or pull request. |
-| ![Pair Extraordinaire practice illustration](assets/badges/pair-extraordinaire.svg) | **Pair Extraordinaire** | Collaborate on substantive work with accurate co-author attribution. |
-| ![Pull Shark practice illustration](assets/badges/pull-shark.svg) | **Pull Shark** | Submit focused pull requests that are accepted and merged. |
-| ![Galaxy Brain practice illustration](assets/badges/galaxy-brain.svg) | **Galaxy Brain** | Provide useful answers in GitHub Discussions. |
-| ![YOLO practice illustration](assets/badges/yolo.svg) | **YOLO** | Understand direct merge workflows and their review trade-offs. |
-| ![Public Sponsor practice illustration](assets/badges/public-sponsor.svg) | **Public Sponsor** | Support maintainers through GitHub Sponsors if you choose. |
-| ![Heart on Your Sleeve practice illustration](assets/badges/heart-on-your-sleeve.svg) | **Heart on Your Sleeve** | Older community-listed entry; reported experimental/disabled in the cited community reference (2026-07-25). |
-| ![Open Sourcerer practice illustration](assets/badges/open-sourcerer.svg) | **Open Sourcerer** | Older community-listed entry; reported experimental/disabled in the cited community reference (2026-07-25). |
+```bash
+npm ci
+```
 
-See **[ACHIEVEMENTS.md](ACHIEVEMENTS.md)** for eligibility notes, historical badges, profile highlights, and reference progression.
+## Run safely
 
-## Progress tracking
+The default command is a dry run. It prints the planned operations and makes no changes.
 
-Use [PROGRESS.md](PROGRESS.md) to record real contribution evidence and verify awards on your GitHub profile. Practice completed is not the same as an achievement awarded.
+```bash
+node index.js
+node index.js --mark=10,3
+node index.js --count=8
+node index.js --example-pattern
+```
 
-## Repository structure
+## Execute locally
 
-- `site/` — responsive, searchable GitHub Pages catalogue.
-- `assets/badges/` — original decorative practice illustrations.
-- `ACHIEVEMENTS.md` — achievement catalogue and eligibility reference.
-- `PROGRESS.md` — personal practice and evidence tracker.
-- `CONTRIBUTING.md` — contribution standards.
-- `.github/workflows/markdown.yml` — Markdown lint checks.
-- `.github/workflows/pages.yml` — GitHub Pages deployment.
+Execution requires the explicit `--execute` flag. It creates local commits and updates only `data.json`.
 
-## Ground rules
+```bash
+node index.js --execute --mark=10,3
+node index.js --execute --count=8
+node index.js --execute --example-pattern
+```
 
-- Useful work comes before badge counts.
-- Never manufacture issues, reviews, commits, stars, or reactions.
-- Never add false co-author attribution.
-- Distinguish achievement badges from profile highlights and historical badges.
-- GitHub controls eligibility and can change requirements.
-- Do not redistribute third-party badge artwork without checking applicable rights.
+To push the resulting batch to `origin/main`, add `--push` as well:
 
-## Official documentation
+```bash
+node index.js --execute --push --count=8
+```
 
-[GitHub profile achievements](https://docs.github.com/en/account-and-profile/reference/profile-reference)
+The script refuses to run commit operations unless the current branch is `main`, an `origin` remote exists, and there are no staged or modified tracked files. Review the selected dates and your repository state before using execution or push flags.
+
+## Data format
+
+`data.json` stores one entry per date, including the grid coordinates, update count, and last update timestamp.
+
+## Automation
+
+- `.github/workflows/daily-maintenance.yml` runs syntax, whitespace, dependency-audit, and repository-health checks.
+- `.github/dependabot.yml` monitors npm and GitHub Actions dependencies.
+- `.github/workflows/markdown.yml` validates Markdown changes.
+
+All automation is read-only with respect to repository contents. The scheduled workflow does not run the graph script, create commits, or push changes.
+
+## License
+
+See the repository's license metadata and files before reusing this project.
