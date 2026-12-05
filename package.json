@@ -4,7 +4,7 @@
   "description": "A controlled Node.js experiment for date-based Git commits and GitHub contribution graph visualization.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
