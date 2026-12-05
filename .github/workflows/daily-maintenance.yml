@@ -1,6 +1,8 @@
 name: Daily Repository Health
 
 on:
+  push:
+    branches: [main]
   schedule:
     # Midnight India time (UTC 18:30).
     - cron: "30 18 * * *"
