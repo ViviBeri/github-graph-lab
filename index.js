@@ -15,8 +15,8 @@ const CONFIG = {
 
   // Start on Sunday and finish on Saturday for a 53-week grid.
   // This example covers 23 Nov 2025 through 28 Nov 2026.
-  startDate: "2025-11-23",
-  endDate: "2026-11-28",
+  startDate: "2025-12-07",
+  endDate: "2026-12-12",
 
   // Commits for each marked square.
   commitsPerSquare: 1,
