@@ -13,13 +13,19 @@
 </p>
 
 <p align="center">
+  <img src="assets/anime-lab-mascot.svg" alt="Original anime-inspired GitHub Graph Lab mascot with a contribution grid and terminal" width="100%" />
+</p>
+
+<p align="center">
   <sub>✦ ── さくら • Sakura Lab • Git Experiments ── ✦</sub><br />
-  <sub>Original anime-inspired visual theme · No third-party character or franchise artwork</sub>
+  <sub>Original anime-inspired mascot artwork · No third-party character or franchise artwork</sub>
 </p>
 
 ---
 
 ## 🌸 About the project
+
+The README includes original anime-inspired artwork created for this repository. The illustration is stored locally at [`assets/anime-lab-mascot.svg`](assets/anime-lab-mascot.svg), so it does not depend on an external image host.
 
 GitHub Graph Lab is a command-line project for exploring how dates map to a 53-week contribution-grid coordinate system. It previews proposed operations, records experiment data in `data.json`, and can create local Git commits when explicitly enabled.
 
