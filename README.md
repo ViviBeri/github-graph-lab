@@ -1,6 +1,6 @@
 # 🌸 GitHub Graph Lab
 
-**Explore · Preview · Validate**
+### Explore · Preview · Validate
 
 A controlled Node.js lab for exploring date-based Git commits and GitHub contribution-grid coordinates.
 
@@ -11,9 +11,9 @@ A controlled Node.js lab for exploring date-based Git commits and GitHub contrib
 
 ![Original anime-inspired GitHub Graph Lab mascot with a contribution grid and terminal](assets/anime-lab-mascot.svg)
 
-*✦ ── さくら • Sakura Lab • Git Experiments ── ✦*
+### ✦ ── さくら • Sakura Lab • Git Experiments ── ✦
 
-*Original anime-inspired mascot artwork · No third-party character or franchise artwork*
+Original anime-inspired mascot artwork · No third-party character or franchise artwork
 
 ---
 
@@ -179,6 +179,6 @@ This project is licensed under the **ISC License**. You may use, copy, modify, a
 
 ---
 
-*✿ ── Thank you for visiting GitHub Graph Lab ── ✿*
+### ✿ ── Thank you for visiting GitHub Graph Lab ── ✿
 
 [ViviBeri](https://github.com/ViviBeri) · [Repository](https://github.com/ViviBeri/github-graph-lab)
