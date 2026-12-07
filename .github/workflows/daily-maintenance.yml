@@ -3,6 +3,8 @@ name: Daily Repository Health
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   schedule:
     # Midnight India time (UTC 18:30).
     - cron: "30 18 * * *"
@@ -12,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: daily-repository-health
+  group: daily-repository-health-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
