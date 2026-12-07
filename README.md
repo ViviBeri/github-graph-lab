@@ -1,31 +1,25 @@
 # 🌸 GitHub Graph Lab
 
-<p align="center">
-  <strong>Explore · Preview · Validate</strong><br />
-  A controlled Node.js lab for exploring date-based Git commits and GitHub contribution-grid coordinates.
-</p>
+**Explore · Preview · Validate**
 
-<p align="center">
-  <a href="https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml"><img src="https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml/badge.svg?branch=main" alt="Repository maintenance" /></a>
-  <a href="https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml"><img src="https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml/badge.svg?branch=main" alt="Markdown validation" /></a>
-  <img src="https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white" alt="Node.js 24 or later" />
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-ISC-blue.svg" alt="ISC license" /></a>
-</p>
+A controlled Node.js lab for exploring date-based Git commits and GitHub contribution-grid coordinates.
 
-<p align="center">
-  <img src="assets/anime-lab-mascot.svg" alt="Original anime-inspired GitHub Graph Lab mascot with a contribution grid and terminal" width="100%" />
-</p>
+[![Repository maintenance](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml)
+[![Markdown validation](https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml)
+![Node.js 24 or later](https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white)
+[![ISC License](https://img.shields.io/badge/License-ISC-blue.svg)](./LICENSE)
 
-<p align="center">
-  <sub>✦ ── さくら • Sakura Lab • Git Experiments ── ✦</sub><br />
-  <sub>Original anime-inspired mascot artwork · No third-party character or franchise artwork</sub>
-</p>
+![Original anime-inspired GitHub Graph Lab mascot with a contribution grid and terminal](assets/anime-lab-mascot.svg)
+
+*✦ ── さくら • Sakura Lab • Git Experiments ── ✦*
+
+*Original anime-inspired mascot artwork · No third-party character or franchise artwork*
 
 ---
 
 ## 🌸 About the project
 
-The README includes original anime-inspired artwork created for this repository. The illustration is stored locally at [`assets/anime-lab-mascot.svg`](assets/anime-lab-mascot.svg), so it does not depend on an external image host.
+The illustration above is original anime-inspired artwork created for this repository and stored locally at [assets/anime-lab-mascot.svg](assets/anime-lab-mascot.svg).
 
 GitHub Graph Lab is a command-line project for exploring how dates map to a 53-week contribution-grid coordinate system. It previews proposed operations, records experiment data in `data.json`, and can create local Git commits when explicitly enabled.
 
@@ -156,6 +150,8 @@ The scheduled maintenance workflow is read-only with respect to repository conte
 ├── .github/
 │   ├── dependabot.yml
 │   └── workflows/
+├── assets/
+│   └── anime-lab-mascot.svg
 ├── tests/
 ├── data.json
 ├── index.js
@@ -183,7 +179,6 @@ This project is licensed under the **ISC License**. You may use, copy, modify, a
 
 ---
 
-<p align="center">
-  <sub>✿ ── Thank you for visiting GitHub Graph Lab ── ✿</sub><br />
-  <a href="https://github.com/ViviBeri">ViviBeri</a> · <a href="https://github.com/ViviBeri/github-graph-lab">Repository</a>
-</p>
+*✿ ── Thank you for visiting GitHub Graph Lab ── ✿*
+
+[ViviBeri](https://github.com/ViviBeri) · [Repository](https://github.com/ViviBeri/github-graph-lab)
