@@ -243,7 +243,9 @@ async function finishBatch(total) {
 // ============================================================
 
 export async function markCommit(x, y) {
-  await assertSafeRepository();
+  if (!dryRun) {
+    await assertSafeRepository();
+  }
 
   const date = getDateForSquare(x, y);
 
@@ -263,7 +265,9 @@ export async function makeCommits(n) {
     throw new Error("n must be a positive integer.");
   }
 
-  await assertSafeRepository();
+  if (!dryRun) {
+    await assertSafeRepository();
+  }
 
   const totalDays = end.diff(start, "days");
   let created = 0;
@@ -320,7 +324,9 @@ export async function drawPattern(grid) {
     }
   }
 
-  await assertSafeRepository();
+  if (!dryRun) {
+    await assertSafeRepository();
+  }
 
   let total = 0;
 
