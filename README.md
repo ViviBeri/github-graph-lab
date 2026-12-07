@@ -2,36 +2,33 @@
 
 <p align="center">
   <strong>Explore · Preview · Validate</strong><br />
-  A controlled Node.js lab for experimenting with date-based Git commits and understanding GitHub contribution-grid coordinates.
+  A controlled Node.js lab for exploring date-based Git commits and GitHub contribution-grid coordinates.
 </p>
 
 <p align="center">
-  <a href="https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml">
-    <img src="https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml/badge.svg?branch=main" alt="Repository maintenance" />
-  </a>
-  <a href="https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml">
-    <img src="https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml/badge.svg?branch=main" alt="Markdown validation" />
-  </a>
+  <a href="https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml"><img src="https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml/badge.svg?branch=main" alt="Repository maintenance" /></a>
+  <a href="https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml"><img src="https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml/badge.svg?branch=main" alt="Markdown validation" /></a>
   <img src="https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white" alt="Node.js 24 or later" />
-  <img src="https://img.shields.io/badge/License-ISC-blue.svg" alt="ISC license" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-ISC-blue.svg" alt="ISC license" /></a>
 </p>
 
 <p align="center">
-  <em>🌙 A little anime-inspired sparkle for a practical Git experiment. No character artwork or copyrighted franchise assets are used.</em>
+  <sub>✦ ── さくら • Sakura Lab • Git Experiments ── ✦</sub><br />
+  <sub>Original anime-inspired visual theme · No third-party character or franchise artwork</sub>
 </p>
 
 ---
 
-## ✨ What is this?
+## 🌸 About the project
 
-GitHub Graph Lab is a small command-line project for exploring how dates map to a 53-week contribution-grid coordinate system. It can preview a proposed batch, record experiment data in `data.json`, and—only when explicitly enabled—create local Git commits for the selected dates.
+GitHub Graph Lab is a command-line project for exploring how dates map to a 53-week contribution-grid coordinate system. It previews proposed operations, records experiment data in `data.json`, and can create local Git commits when explicitly enabled.
 
 The default mode is **dry-run**. Nothing is committed or pushed unless you deliberately pass the execution flags.
 
 > [!IMPORTANT]
-> This repository is an educational experiment, not a way to claim work that was not performed. Use it only for transparent testing in a repository you control. Do not use it to misrepresent activity, employment, or contributions.
+> This is an educational experiment, not a way to claim work that was not performed. Use it only for transparent testing in a repository you control. Do not misrepresent activity, employment, or contributions.
 
-## 🧭 Features
+## ✨ Features
 
 | Feature | Description |
 | --- | --- |
@@ -40,7 +37,7 @@ The default mode is **dry-run**. Nothing is committed or pushed unless you delib
 | Explicit execution | Requires `--execute` before local commits are created |
 | Narrow file scope | Updates and stages only `data.json` |
 | Guarded push | Requires both `--execute` and `--push` |
-| Repository checks | Verifies the target branch, `origin` remote, and tracked-file state before execution |
+| Repository checks | Verifies the target branch, `origin` remote, and tracked-file state |
 | Automated maintenance | Runs syntax, formatting, dependency-audit, and repository-health checks |
 | Dependency monitoring | Dependabot monitors npm packages and GitHub Actions |
 
@@ -51,8 +48,6 @@ The default mode is **dry-run**. Nothing is committed or pushed unless you delib
 - Git
 
 ## 🚀 Getting started
-
-Clone the repository and install its locked dependencies:
 
 ```bash
 git clone https://github.com/ViviBeri/github-graph-lab.git
@@ -78,11 +73,11 @@ node index.js --count=8
 node index.js --example-pattern
 ```
 
-The preview prints the planned dates and operations. It does not write to `data.json`, create commits, or push changes.
+The preview prints planned dates and operations. It does not write to `data.json`, create commits, or push changes.
 
 ## ⚙️ Execute locally
 
-Execution is opt-in. Review the configured date range and your working tree before running any execution command.
+Execution is opt-in. Review the configured date range and working tree first.
 
 ```bash
 # Create local commits for one selected grid square
@@ -99,7 +94,7 @@ These commands create local commits only. They do not push automatically.
 
 ### Push explicitly
 
-To push the completed batch to `origin/main`, provide both flags:
+To push a completed batch to `origin/main`, provide both flags:
 
 ```bash
 node index.js --execute --push --count=8
@@ -111,11 +106,9 @@ Execution is guarded by checks that require:
 - An `origin` remote to be configured.
 - No staged changes or modifications to tracked files.
 
-Only `data.json` is staged by the script; it never uses `git add .`. Untracked setup files are not included in the commit.
+Only `data.json` is staged; the script does not use `git add .`.
 
 ## 🗓️ Grid coordinates
-
-The grid uses:
 
 - **X:** week index, from `0` to `52`.
 - **Y:** weekday index, from Sunday `0` to Saturday `6`.
@@ -125,7 +118,7 @@ The configured date range must begin on a Sunday, end on a Saturday, and span ex
 
 ## 📁 Data format
 
-The `data.json` file stores one record per date. Each record contains:
+The `data.json` file stores one record per date.
 
 | Field | Meaning |
 | --- | --- |
@@ -134,20 +127,7 @@ The `data.json` file stores one record per date. Each record contains:
 | `count` | Number of experiment updates recorded for that date |
 | `updatedAt` | Timestamp of the latest data update |
 
-Example:
-
-```json
-{
-  "2026-01-05": {
-    "x": 4,
-    "y": 1,
-    "count": 1,
-    "updatedAt": "2026-01-05T10:30:00.000Z"
-  }
-}
-```
-
-## 🧪 Tests and quality checks
+## 🧪 Tests and automation
 
 Run the test suite locally:
 
@@ -155,9 +135,9 @@ Run the test suite locally:
 npm test
 ```
 
-The repository's GitHub Actions workflows provide automated validation:
+GitHub Actions provides automated validation:
 
-- **Daily maintenance:** syntax checks, formatting checks, dependency audit, and a repository-health report.
+- **Daily maintenance:** syntax, formatting, dependency audit, and repository-health reporting.
 - **Markdown validation:** checks Markdown files for common formatting issues.
 - **Dependabot:** monitors npm dependencies and GitHub Actions versions.
 
@@ -170,11 +150,10 @@ The scheduled maintenance workflow is read-only with respect to repository conte
 ├── .github/
 │   ├── dependabot.yml
 │   └── workflows/
-│       ├── daily-maintenance.yml
-│       └── markdown.yml
 ├── tests/
 ├── data.json
 ├── index.js
+├── LICENSE
 ├── package.json
 ├── package-lock.json
 └── README.md
@@ -184,21 +163,21 @@ The scheduled maintenance workflow is read-only with respect to repository conte
 
 Contributions that improve correctness, safety, documentation, accessibility, or test coverage are welcome.
 
-1. Open an issue describing the problem or proposed improvement.
+1. Open an issue describing the proposed change.
 2. Create a focused feature branch.
 3. Make a small, testable change.
 4. Run `npm test` and review the complete diff.
-5. Open a pull request with the rationale and validation results.
+5. Open a pull request with rationale and validation results.
 
 Please do not submit changes that fabricate activity or encourage misleading use of contribution graphs.
 
 ## 📜 License
 
-The project metadata currently declares the ISC license. Review the repository's license file and metadata before redistributing or reusing the code.
+This project is licensed under the **ISC License**. You may use, copy, modify, and distribute the software under the terms in the [LICENSE](./LICENSE) file.
 
 ---
 
 <p align="center">
-  <strong>🌸 Built for learning. Designed for safe experimentation. 🌙</strong><br />
+  <sub>✿ ── Thank you for visiting GitHub Graph Lab ── ✿</sub><br />
   <a href="https://github.com/ViviBeri">ViviBeri</a> · <a href="https://github.com/ViviBeri/github-graph-lab">Repository</a>
 </p>
