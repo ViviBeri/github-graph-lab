@@ -9,17 +9,9 @@ A controlled Node.js lab for exploring date-based Git commits and GitHub contrib
 ![Node.js 24 or later](https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white)
 [![ISC License](https://img.shields.io/badge/License-ISC-blue.svg)](./LICENSE)
 
-![Original anime-inspired GitHub Graph Lab mascot with a contribution grid and terminal](assets/anime-lab-mascot.svg)
-
-### ✦ ── さくら • Sakura Lab • Git Experiments ── ✦
-
-Original anime-inspired mascot artwork · No third-party character or franchise artwork
-
 ---
 
 ## 🌸 About the project
-
-The illustration above is original anime-inspired artwork created for this repository and stored locally at [assets/anime-lab-mascot.svg](assets/anime-lab-mascot.svg).
 
 GitHub Graph Lab is a command-line project for exploring how dates map to a 53-week contribution-grid coordinate system. It previews proposed operations, records experiment data in `data.json`, and can create local Git commits when explicitly enabled.
 
@@ -150,8 +142,6 @@ The scheduled maintenance workflow is read-only with respect to repository conte
 ├── .github/
 │   ├── dependabot.yml
 │   └── workflows/
-├── assets/
-│   └── anime-lab-mascot.svg
 ├── tests/
 ├── data.json
 ├── index.js
