@@ -1,6 +1,6 @@
 # 🌸 GitHub Graph Lab
 
-### Explore · Preview · Validate
+## Explore · Preview · Validate
 
 A controlled Node.js lab for exploring date-based Git commits and GitHub contribution-grid coordinates.
 
