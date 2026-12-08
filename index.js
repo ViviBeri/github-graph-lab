@@ -378,6 +378,13 @@ function createExamplePattern() {
 // ============================================================
 
 async function main() {
+  if (execute) {
+    throw new Error(
+      "Synthetic graph simulations are preview-only. " +
+      "Use the genuine activity logging workflow for actual work."
+    );
+  }
+
   console.log("Contribution graph experiment");
   console.log(`Mode: ${dryRun ? "DRY RUN" : "EXECUTION"}`);
   console.log(`Date range: ${CONFIG.startDate} to ${CONFIG.endDate}`);
