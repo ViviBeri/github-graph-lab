@@ -189,6 +189,10 @@ async function updateDataFile(date, x, y) {
 // ============================================================
 
 async function createCommit(date, x, y) {
+  if (!dryRun) {
+    throw new Error("Synthetic graph simulations are preview-only.");
+  }
+
   const dateString = date.format("YYYY-MM-DD");
   const message = `Graph experiment ${dateString} (${x},${y})`;
 
