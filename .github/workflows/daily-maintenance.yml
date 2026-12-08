@@ -31,7 +31,6 @@ jobs:
       - name: Commit formatting changes and queue validation of the updated branch
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_ACTOR_ID: ${{ github.actor_id }}
           BRANCH: ${{ github.head_ref }}
@@ -42,7 +41,6 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Apply rustfmt formatting"
             git push origin HEAD
-            gh workflow run daily-maintenance.yml --ref "$BRANCH"
           fi
       - name: Verify formatting
         run: cargo fmt --all -- --check
