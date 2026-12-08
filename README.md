@@ -69,6 +69,8 @@ Markdown validation is read-only. The genuine-activity workflow receives content
 
 Dependabot checks both Cargo dependencies and GitHub Actions weekly. Dependency update pull requests should be reviewed, especially major-version updates, before merging.
 
+See [RELEASE-READINESS.md](./RELEASE-READINESS.md) for the latest verified repository controls, CI status, release limitations, and pre-release checklist.
+
 ## Contributing
 
 Submit focused changes with tests. Never fabricate activity or represent synthetic fixtures as genuine contributions. All changes to the default branch must follow the repository ruleset and pass its required status checks.
