@@ -1,0 +1,70 @@
+name: Prepare Genuine Activity Log PR
+on:
+  workflow_dispatch:
+    inputs:
+      activity_summary:
+        description: "Describe actual project work completed (20–500 characters)"
+        required: true
+        type: string
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: genuine-activity-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  prepare-activity-pr:
+    name: Validate and prepare an activity-log pull request
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Create or resume the idempotent activity branch
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          branch="activity-log/$RUN_ID"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            git fetch origin "$branch"
+            git switch --track -c "$branch" "origin/$branch"
+          else
+            git switch -c "$branch"
+          fi
+      - name: Run Rust tests
+        run: cargo test --all-targets --all-features
+      - name: Prepare genuine activity record
+        env:
+          ACTIVITY_SUMMARY: ${{ inputs.activity_summary }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: cargo run --release -- activity-log
+      - name: Push activity branch and open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+          ACTOR: ${{ github.actor }}
+          ACTOR_ID: ${{ github.actor_id }}
+        run: |
+          branch="activity-log/$RUN_ID"
+          git add -- activity-log.jsonl
+          if ! git diff --cached --quiet; then
+            git config user.name "$ACTOR"
+            git config user.email "${ACTOR_ID}+$ACTOR@users.noreply.github.com"
+            git commit -m "Record genuine project activity"
+            git push --set-upstream origin "$branch"
+          fi
+          if ! gh pr view "$branch" >/dev/null 2>&1; then
+            if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+              gh pr create --base main --head "$branch" --title "Record genuine project activity" --body "Automated activity log submission for workflow run $RUN_ID. Review the factual record before merging."
+            else
+              echo "This workflow run is already recorded on main; no pull request is needed."
+            fi
+          else
+            echo "An activity-log pull request already exists for workflow run $RUN_ID."
+          fi

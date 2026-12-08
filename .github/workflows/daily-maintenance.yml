@@ -1,99 +1,52 @@
-name: Daily Repository Health
-
+name: Rust CI
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   schedule:
-    # Midnight India time (UTC 18:30).
     - cron: "30 18 * * *"
   workflow_dispatch:
-
 permissions:
-  contents: read
-
+  contents: write
 concurrency:
-  group: daily-repository-health-${{ github.event.pull_request.number || github.ref }}
+  group: rust-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
-
 jobs:
-  health:
-    name: Audit and validate repository
+  quality:
+    name: Format, lint and test
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
         with:
-          node-version: 24
-          cache: npm
-
-      - name: Install locked dependencies
-        run: npm ci
-
-      - name: Check JavaScript syntax
-        run: node --check index.js
-
-      - name: Check patch formatting
-        run: git diff --check
-
-      - name: Run real tests when present
-        shell: bash
+          ref: ${{ github.head_ref || github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Format Rust sources on same-repository pull requests
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: cargo fmt --all
+      - name: Commit formatting changes and queue validation of the updated branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_ACTOR_ID: ${{ github.actor_id }}
+          BRANCH: ${{ github.head_ref }}
         run: |
-          TEST_SCRIPT="$(node -p "require('./package.json').scripts?.test || ''")"
-          if [[ -n "$TEST_SCRIPT" && "$TEST_SCRIPT" != *"no test specified"* ]] && { [[ -d test ]] || [[ -d tests ]] || find . -maxdepth 3 -type f \( -name '*.test.js' -o -name '*.spec.js' -o -name '*.test.mjs' -o -name '*.spec.mjs' \) -not -path './node_modules/*' | grep -q .; }; then
-            npm test
-          else
-            echo "No real test suite is configured; test execution skipped." | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          git add -- src
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply rustfmt formatting"
+            git push origin HEAD
           fi
-
-      - name: Capture dependency audit report
-        shell: bash
-        run: |
-          npm audit --json > npm-audit.json || true
-          node --input-type=module <<'NODE'
-          import fs from "node:fs";
-          const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-          const audit = JSON.parse(fs.readFileSync("npm-audit.json", "utf8"));
-          const counts = audit.metadata?.vulnerabilities ?? {};
-          const lines = [
-            "# Repository health report",
-            "",
-            "- Repository: " + process.env.GITHUB_REPOSITORY,
-            "- Commit: " + process.env.GITHUB_SHA,
-            "- Node.js: " + process.version,
-            "- Package: " + pkg.name + "@" + pkg.version,
-            "- Audit vulnerabilities: " + JSON.stringify(counts),
-            "- Test suite: " + ((pkg.scripts?.test && !pkg.scripts.test.includes("no test specified")) ? "configured (execution depends on test files)" : "not configured")
-          ];
-          fs.writeFileSync("health-report.md", lines.join("\n") + "\n");
-          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
-          NODE
-
-      - name: Fail on high or critical dependency vulnerabilities
-        run: npm audit --audit-level=high
-
-      - name: Upload repository health report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: repository-health-report
-          path: |
-            health-report.md
-            npm-audit.json
-          if-no-files-found: warn
-          retention-days: 14
-
-      - name: Add failure notification summary
-        if: failure()
-        shell: bash
-        run: |
-          {
-            echo "## Repository health check failed"
-            echo ""
-            echo "Review the failed step and the repository-health-report artifact in this workflow run."
-            echo "GitHub Actions notifications follow the repository watch and notification settings."
-          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify formatting
+        run: cargo fmt --all -- --check
+      - name: Run Clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Run tests
+        run: cargo test --all-targets --all-features
+      - name: Verify patch whitespace
+        run: git diff --check

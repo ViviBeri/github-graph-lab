@@ -1,174 +1,66 @@
-# 🌸 GitHub Graph Lab
+# GitHub Graph Lab
 
-## Explore · Preview · Validate
+A dependency-free Rust command-line lab for exploring GitHub contribution-grid coordinates and recording genuine project activity.
 
-A controlled Node.js lab for exploring date-based Git commits and GitHub contribution-grid coordinates.
-
-[![Repository maintenance](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml)
+[![Rust CI](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml)
 [![Markdown validation](https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml)
-![Node.js 24 or later](https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white)
+![Rust stable](https://img.shields.io/badge/Rust-stable-orange?logo=rust)
 [![ISC License](https://img.shields.io/badge/License-ISC-blue.svg)](./LICENSE)
 
----
+## Scope
 
-## 🌸 About the project
+GitHub Graph Lab maps dates to a 53-week contribution-grid coordinate system. It previews experiment operations and prepares a pull request for manually reported genuine project activity.
 
-GitHub Graph Lab is a command-line project for exploring how dates map to a 53-week contribution-grid coordinate system. It previews proposed operations, records experiment data in `data.json`, and can create local Git commits when explicitly enabled.
+**Synthetic contribution commits are disabled.** The simulator never writes commits, changes dates, or pushes graph experiments. The existing `data.json` remains experiment data and is not evidence of work performed.
 
-The default mode is **dry-run**. Nothing is committed or pushed unless you deliberately pass the execution flags.
+## Requirements
 
-> [!IMPORTANT]
-> This is an educational experiment, not a way to claim work that was not performed. Use it only for transparent testing in a repository you control. Do not misrepresent activity, employment, or contributions.
+- Rust stable toolchain
+- Cargo
 
-## ✨ Features
-
-| Feature | Description |
-| --- | --- |
-| 53-week grid mapping | Maps week and weekday coordinates to configured dates |
-| Safe preview | Shows planned operations without modifying files or Git history |
-| Explicit execution | Requires `--execute` before local commits are created |
-| Narrow file scope | Updates and stages only `data.json` |
-| Guarded push | Requires both `--execute` and `--push` |
-| Repository checks | Verifies the target branch, `origin` remote, and tracked-file state |
-| Automated maintenance | Runs syntax, formatting, dependency-audit, and repository-health checks |
-| Dependency monitoring | Dependabot monitors npm packages and GitHub Actions |
-
-## 🛠️ Requirements
-
-- Node.js 24 or later
-- npm
-- Git
-
-## 🚀 Getting started
+## Build and test
 
 ```bash
-git clone https://github.com/ViviBeri/github-graph-lab.git
-cd github-graph-lab
-npm ci
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features
+cargo build --release
 ```
 
-## 🔎 Preview first
-
-Every command runs in dry-run mode unless `--execute` is supplied.
+## Preview commands
 
 ```bash
-# Preview the default sample batch
-node index.js
-
-# Preview one grid square (week 10, weekday 3)
-node index.js --mark=10,3
-
-# Preview eight randomly selected dates
-node index.js --count=8
-
-# Preview the built-in 7 × 53 example pattern
-node index.js --example-pattern
+cargo run
+cargo run -- --mark=10,3
+cargo run -- --count=8
+cargo run -- --example-pattern
 ```
 
-The preview prints planned dates and operations. It does not write to `data.json`, create commits, or push changes.
+Coordinates use week index 0..52 and weekday index 0..6 (Sunday through Saturday). The configured range is 2025-12-07 through 2026-12-12. Batch previews select evenly spaced dates and display each planned square. Every command is preview-only.
 
-## ⚙️ Execute locally
+## Genuine activity logging
 
-Execution is opt-in. Review the configured date range and working tree first.
+1. Open the repository Actions tab.
+2. Select **Prepare Genuine Activity Log PR**.
+3. Run it on the `main` branch.
+4. Enter a factual description of work actually completed (20–500 characters).
+5. Review the generated pull request and merge it only if the record is accurate.
 
-```bash
-# Create local commits for one selected grid square
-node index.js --execute --mark=10,3
+The workflow runs Rust tests, records the current UTC date and authenticated GitHub actor, and prepares an append-only JSONL record on a dedicated branch. It opens a pull request instead of pushing directly to `main`. A stable workflow run ID prevents duplicate records when a run is retried. User-supplied dates are not accepted.
 
-# Create eight local commits
-node index.js --execute --count=8
+## Data separation
 
-# Execute the built-in example pattern
-node index.js --execute --example-pattern
-```
+- `data.json`: synthetic graph experiment data.
+- `activity-log.jsonl`: append-only, manually reported genuine activity.
 
-These commands create local commits only. They do not push automatically.
+## Automation
 
-### Push explicitly
+Rust CI verifies formatting, Clippy, tests and patch whitespace. On same-repository pull requests, it may push a rustfmt-only commit to that pull request branch before validation; it never pushes formatting changes to main. Fork pull requests and scheduled runs are read-only. Markdown validation is read-only. Dependabot monitors GitHub Actions.
 
-To push a completed batch to `origin/main`, provide both flags:
+## Contributing
 
-```bash
-node index.js --execute --push --count=8
-```
+Submit focused changes with tests. Never fabricate activity or represent synthetic fixtures as genuine contributions.
 
-Execution is guarded by checks that require:
+## License
 
-- The current branch to be `main`.
-- An `origin` remote to be configured.
-- No staged changes or modifications to tracked files.
-
-Only `data.json` is staged; the script does not use `git add .`.
-
-## 🗓️ Grid coordinates
-
-- **X:** week index, from `0` to `52`.
-- **Y:** weekday index, from Sunday `0` to Saturday `6`.
-- **Grid size:** 53 columns × 7 rows.
-
-The configured date range must begin on a Sunday, end on a Saturday, and span exactly 53 weeks. The current configuration is defined in `index.js`.
-
-## 📁 Data format
-
-The `data.json` file stores one record per date.
-
-| Field | Meaning |
-| --- | --- |
-| `x` | Week coordinate |
-| `y` | Weekday coordinate |
-| `count` | Number of experiment updates recorded for that date |
-| `updatedAt` | Timestamp of the latest data update |
-
-## 🧪 Tests and automation
-
-Run the test suite locally:
-
-```bash
-npm test
-```
-
-GitHub Actions provides automated validation:
-
-- **Daily maintenance:** syntax, formatting, dependency audit, and repository-health reporting.
-- **Markdown validation:** checks Markdown files for common formatting issues.
-- **Dependabot:** monitors npm dependencies and GitHub Actions versions.
-
-The scheduled maintenance workflow is read-only with respect to repository contents. It does not run the graph script, create commits, or push changes.
-
-## 🗂️ Project structure
-
-```text
-.
-├── .github/
-│   ├── dependabot.yml
-│   └── workflows/
-├── tests/
-├── data.json
-├── index.js
-├── LICENSE
-├── package.json
-├── package-lock.json
-└── README.md
-```
-
-## 🤝 Contributing
-
-Contributions that improve correctness, safety, documentation, accessibility, or test coverage are welcome.
-
-1. Open an issue describing the proposed change.
-2. Create a focused feature branch.
-3. Make a small, testable change.
-4. Run `npm test` and review the complete diff.
-5. Open a pull request with rationale and validation results.
-
-Please do not submit changes that fabricate activity or encourage misleading use of contribution graphs.
-
-## 📜 License
-
-This project is licensed under the **ISC License**. You may use, copy, modify, and distribute the software under the terms in the [LICENSE](./LICENSE) file.
-
----
-
-### ✿ ── Thank you for visiting GitHub Graph Lab ── ✿
-
-[ViviBeri](https://github.com/ViviBeri) · [Repository](https://github.com/ViviBeri/github-graph-lab)
+ISC. See [LICENSE](./LICENSE).
