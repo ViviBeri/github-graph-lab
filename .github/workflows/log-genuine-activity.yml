@@ -25,19 +25,9 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install stable Rust
         uses: dtolnay/rust-toolchain@stable
-      - name: Run Rust tests
-        run: cargo test --all-targets --all-features
-      - name: Prepare idempotent activity record
+      - name: Create or resume the idempotent activity branch
         env:
-          ACTIVITY_SUMMARY: ${{ inputs.activity_summary }}
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
-        run: cargo run --release -- activity-log
-      - name: Create or update activity branch and pull request
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_ID: ${{ github.run_id }}
-          ACTOR: ${{ github.actor }}
         run: |
           branch="activity-log/$RUN_ID"
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
@@ -46,10 +36,26 @@ jobs:
           else
             git switch -c "$branch"
           fi
+      - name: Run Rust tests
+        run: cargo test --all-targets --all-features
+      - name: Prepare genuine activity record
+        env:
+          ACTIVITY_SUMMARY: ${{ inputs.activity_summary }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: cargo run --release -- activity-log
+      - name: Push activity branch and open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+          ACTOR: ${{ github.actor }}
+          ACTOR_ID: ${{ github.actor_id }}
+        run: |
+          branch="activity-log/$RUN_ID"
           git add -- activity-log.jsonl
           if ! git diff --cached --quiet; then
             git config user.name "$ACTOR"
-            git config user.email "${{ github.actor_id }}+$ACTOR@users.noreply.github.com"
+            git config user.email "${ACTOR_ID}+$ACTOR@users.noreply.github.com"
             git commit -m "Record genuine project activity"
             git push --set-upstream origin "$branch"
           fi
