@@ -1,0 +1,56 @@
+name: Log Genuine Project Activity
+
+on:
+  workflow_dispatch:
+    inputs:
+      activity_summary:
+        description: "Describe actual project work completed (20–500 characters)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: genuine-activity-main
+  cancel-in-progress: false
+
+jobs:
+  log-activity:
+    name: Validate and record activity
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run regression tests
+        run: npm test
+      - name: Record actual activity
+        env:
+          ACTIVITY_SUMMARY: ${{ inputs.activity_summary }}
+          GITHUB_ACTOR: ${{ github.actor }}
+        run: node scripts/activity-log.js
+      - name: Commit and push activity record
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_ACTOR_ID: ${{ github.actor_id }}
+        run: |
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          git add -- activity-log.jsonl
+          if git diff --cached --quiet; then
+            echo "No activity changes to commit."
+            exit 0
+          fi
+          git commit -m "Record genuine project activity for $(date -u +%F)"
+          git push origin HEAD:main
