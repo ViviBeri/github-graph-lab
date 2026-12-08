@@ -216,7 +216,9 @@ fn valid_timestamp(value: &str) -> bool {
     if !valid_date(date) {
         return false;
     }
-    let Some(time) = time.strip_suffix('Z') else { return false; };
+    let Some(time) = time.strip_suffix('Z') else {
+        return false;
+    };
     let time = if let Some((whole, millis)) = time.split_once('.') {
         if millis.len() != 3 || !millis.chars().all(|c| c.is_ascii_digit()) {
             return false;
