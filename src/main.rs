@@ -412,7 +412,7 @@ fn main() {
 mod tests {
     use super::*;
 
-    const RECORD: &str = "{\"date\":\"2026-12-08\",\"timestamp\":\"2026-12-08T10:30:00Z\",\"actor\":\"dev\",\"summary\":\"Completed meaningful engineering work today.\",\"source\":\"workflow_dispatch\"}";
+    const RECORD: &str = "{\"date\":\"2026-12-08\",\"timestamp\":\"2026-12-08T10:30:00Z\",\"actor\":\"dev\",\"summary\":\"Completed meaningful engineering work today.\",\"source\":\"workflow_dispatch\",\"run_id\":\"test-run\"}";
 
     #[test]
     fn maps_grid_edges() {
@@ -458,22 +458,16 @@ mod tests {
     }
     #[test]
     fn requires_run_id_and_rejects_duplicate_run_ids() {
-        let with_run_id = RECORD.replace(
-            r#""source":"workflow_dispatch""#,
-            r#""source":"workflow_dispatch","run_id":"12345""#,
-        );
-        assert!(validate_log(&with_run_id).is_ok());
-        let duplicate = format!("{with_run_id}\n{with_run_id}");
+        assert!(validate_log(RECORD).is_ok());
+        let without_run_id = RECORD.replace(r#","run_id":"test-run""#, "");
+        assert!(validate_log(&without_run_id).is_err());
+        let duplicate = format!("{RECORD}\n{RECORD}");
         assert!(validate_log(&duplicate).is_err());
-        assert!(validate_log(RECORD).is_err());
     }
 
     #[test]
     fn rejects_missing_extra_and_mismatched_fields() {
-        let with_run_id = RECORD.replace(
-            r#""source":"workflow_dispatch""#,
-            r#""source":"workflow_dispatch","run_id":"12345""#,
-        );
+        let with_run_id = RECORD;
         assert!(validate_log(&with_run_id.replace(r#","actor":"dev""#, "")).is_err());
         assert!(validate_log(&with_run_id.replace("}", r#","unexpected":"value"}"#)).is_err());
         assert!(validate_log(
