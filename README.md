@@ -1,6 +1,6 @@
 # GitHub Graph Lab
 
-A Rust command-line lab for exploring GitHub contribution-grid coordinates and recording genuine project activity.
+A Rust command-line lab for exploring GitHub contribution-grid coordinates and recording genuine project activity. The implementation uses the Rust standard library only; Node.js and npm are no longer required.
 
 [![Rust CI](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml)
 [![Markdown validation](https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml)
