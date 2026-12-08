@@ -1,5 +1,5 @@
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, HashSet},
     env,
     fs::{self, OpenOptions},
     io::Write,
@@ -242,37 +242,33 @@ fn valid_timestamp(value: &str) -> bool {
 }
 
 fn validate_log(content: &str) -> Result<(), String> {
+    let mut seen_run_ids = HashSet::new();
     for (index, line) in content.lines().enumerate() {
+        let line_number = index + 1;
         let record = parse_record(line)
-            .map_err(|_| format!("Invalid activity record on line {}.", index + 1))?;
-        let date = record
-            .get("date")
-            .ok_or_else(|| format!("Missing date on line {}.", index + 1))?;
-        let timestamp = record
-            .get("timestamp")
-            .ok_or_else(|| format!("Missing timestamp on line {}.", index + 1))?;
-        let actor = record
-            .get("actor")
-            .ok_or_else(|| format!("Missing actor on line {}.", index + 1))?;
-        let activity = record
-            .get("summary")
-            .ok_or_else(|| format!("Missing summary on line {}.", index + 1))?;
-        let source = record
-            .get("source")
-            .ok_or_else(|| format!("Missing source on line {}.", index + 1))?;
+            .map_err(|_| format!("Invalid activity record on line {line_number}."))?;
+        let required = ["date", "timestamp", "actor", "summary", "source", "run_id"];
+        if record.len() != required.len()
+            || required.iter().any(|field| !record.contains_key(*field))
+        {
+            return Err(format!("Missing or unexpected field on line {line_number}."));
+        }
+        let date = &record["date"];
+        let timestamp = &record["timestamp"];
+        let actor = &record["actor"];
+        let activity = &record["summary"];
+        let source = &record["source"];
+        let run_id = &record["run_id"];
         if !valid_timestamp(timestamp)
             || timestamp.get(..10) != Some(date.as_str())
             || !valid_date(date)
             || actor.trim().is_empty()
             || summary(activity).is_err()
             || source != "workflow_dispatch"
+            || run_id.trim().is_empty()
+            || !seen_run_ids.insert(run_id)
         {
-            return Err(format!("Invalid activity record on line {}.", index + 1));
-        }
-        if record.keys().any(|key| {
-            !["date", "timestamp", "actor", "summary", "source", "run_id"].contains(&key.as_str())
-        }) {
-            return Err(format!("Unexpected field on line {}.", index + 1));
+            return Err(format!("Invalid or duplicate activity record on line {line_number}."));
         }
     }
     Ok(())
@@ -456,6 +452,36 @@ mod tests {
         assert!(validate_log(&RECORD.replace("workflow_dispatch", "synthetic")).is_err());
         assert!(validate_log(&RECORD.replace("2026-12-08", "2026-99-99")).is_err());
     }
+    #[test]
+    fn requires_run_id_and_rejects_duplicate_run_ids() {
+        let with_run_id = RECORD.replace("\\"source\\":\\"workflow_dispatch\\"",
+            "\\"source\\":\\"workflow_dispatch\\",\\"run_id\\":\\"12345\\"");
+        assert!(validate_log(&with_run_id).is_ok());
+        let duplicate = format!("{with_run_id}\\n{with_run_id}");
+        assert!(validate_log(&duplicate).is_err());
+        assert!(validate_log(RECORD).is_err());
+    }
+
+    #[test]
+    fn rejects_missing_extra_and_mismatched_fields() {
+        let with_run_id = RECORD.replace("\\"source\\":\\"workflow_dispatch\\"",
+            "\\"source\\":\\"workflow_dispatch\\",\\"run_id\\":\\"12345\\"");
+        assert!(validate_log(&with_run_id.replace(",\\"actor\\":\\"dev\\"", "")).is_err());
+        assert!(validate_log(&with_run_id.replace("}", ",\\"unexpected\\":\\"value\\"}")).is_err());
+        assert!(validate_log(&with_run_id.replace("2026-12-08T10:30:00Z", "2026-12-07T10:30:00Z")).is_err());
+    }
+
+    #[test]
+    fn validates_timestamp_boundaries_and_rejects_offsets() {
+        assert!(valid_timestamp("2024-02-29T23:59:59Z"));
+        assert!(!valid_timestamp("2025-02-29T23:59:59Z"));
+        assert!(!valid_timestamp("2026-12-08T24:00:00Z"));
+        assert!(!valid_timestamp("2026-12-08T10:60:00Z"));
+        assert!(!valid_timestamp("2026-12-08T10:30:60Z"));
+        assert!(!valid_timestamp("2026-12-08T10:30:00+00:00"));
+        assert!(!valid_timestamp("2026-12-08T10:30:00.0000Z"));
+    }
+
     #[test]
     fn escapes_json_strings() {
         let value = "quoted \"text\" and \\ path";
