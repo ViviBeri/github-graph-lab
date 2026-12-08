@@ -268,7 +268,7 @@ fn validate_log(content: &str) -> Result<(), String> {
             || summary(activity).is_err()
             || source != "workflow_dispatch"
             || run_id.trim().is_empty()
-            || !seen_run_ids.insert(run_id)
+            || !seen_run_ids.insert(run_id.clone())
         {
             return Err(format!(
                 "Invalid or duplicate activity record on line {line_number}."
