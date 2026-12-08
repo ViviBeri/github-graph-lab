@@ -454,21 +454,28 @@ mod tests {
     }
     #[test]
     fn requires_run_id_and_rejects_duplicate_run_ids() {
-        let with_run_id = RECORD.replace("\\"source\\":\\"workflow_dispatch\\"",
-            "\\"source\\":\\"workflow_dispatch\\",\\"run_id\\":\\"12345\\"");
+        let with_run_id = RECORD.replace(
+            r#""source":"workflow_dispatch""#,
+            r#""source":"workflow_dispatch","run_id":"12345""#,
+        );
         assert!(validate_log(&with_run_id).is_ok());
-        let duplicate = format!("{with_run_id}\\n{with_run_id}");
+        let duplicate = format!("{with_run_id}\n{with_run_id}");
         assert!(validate_log(&duplicate).is_err());
         assert!(validate_log(RECORD).is_err());
     }
 
     #[test]
     fn rejects_missing_extra_and_mismatched_fields() {
-        let with_run_id = RECORD.replace("\\"source\\":\\"workflow_dispatch\\"",
-            "\\"source\\":\\"workflow_dispatch\\",\\"run_id\\":\\"12345\\"");
-        assert!(validate_log(&with_run_id.replace(",\\"actor\\":\\"dev\\"", "")).is_err());
-        assert!(validate_log(&with_run_id.replace("}", ",\\"unexpected\\":\\"value\\"}")).is_err());
-        assert!(validate_log(&with_run_id.replace("2026-12-08T10:30:00Z", "2026-12-07T10:30:00Z")).is_err());
+        let with_run_id = RECORD.replace(
+            r#""source":"workflow_dispatch""#,
+            r#""source":"workflow_dispatch","run_id":"12345""#,
+        );
+        assert!(validate_log(&with_run_id.replace(r#","actor":"dev""#, "")).is_err());
+        assert!(validate_log(&with_run_id.replace("}", r#","unexpected":"value"}"#)).is_err());
+        assert!(validate_log(&with_run_id.replace(
+            "2026-12-08T10:30:00Z",
+            "2026-12-07T10:30:00Z",
+        )).is_err());
     }
 
     #[test]
