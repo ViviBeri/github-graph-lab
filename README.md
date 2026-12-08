@@ -1,6 +1,6 @@
 # GitHub Graph Lab
 
-A Rust command-line lab for exploring GitHub contribution-grid coordinates and recording genuine project activity. The implementation uses the Rust standard library only; Node.js and npm are no longer required.
+A dependency-free Rust command-line lab for exploring GitHub contribution-grid coordinates and recording genuine project activity.
 
 [![Rust CI](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml)
 [![Markdown validation](https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml)
@@ -9,15 +9,14 @@ A Rust command-line lab for exploring GitHub contribution-grid coordinates and r
 
 ## Scope
 
-GitHub Graph Lab maps dates to a 53-week contribution-grid coordinate system. It previews experiment operations and records genuine project activity only through an explicit workflow submission.
+GitHub Graph Lab maps dates to a 53-week contribution-grid coordinate system. It previews experiment operations and prepares a pull request for manually reported genuine project activity.
 
-**Synthetic contribution commits are disabled.** The simulator never writes commits, changes dates, or pushes graph experiments. The existing data.json remains experiment data and is not evidence of work performed.
+**Synthetic contribution commits are disabled.** The simulator never writes commits, changes dates, or pushes graph experiments. The existing `data.json` remains experiment data and is not evidence of work performed.
 
 ## Requirements
 
 - Rust stable toolchain
 - Cargo
-- Git (for repository workflows)
 
 ## Build and test
 
@@ -37,25 +36,26 @@ cargo run -- --count=8
 cargo run -- --example-pattern
 ```
 
-Coordinates use week index 0..52 and weekday index 0..6 (Sunday through Saturday). The configured range is 2025-12-07 through 2026-12-12.
+Coordinates use week index 0..52 and weekday index 0..6 (Sunday through Saturday). The configured range is 2025-12-07 through 2026-12-12. Batch previews select evenly spaced dates and display each planned square. Every command is preview-only.
 
 ## Genuine activity logging
 
 1. Open the repository Actions tab.
-2. Select Log Genuine Project Activity.
-3. Run it on the main branch.
+2. Select **Prepare Genuine Activity Log PR**.
+3. Run it on the `main` branch.
 4. Enter a factual description of work actually completed (20–500 characters).
+5. Review the generated pull request and merge it only if the record is accurate.
 
-The workflow tests the Rust application, records the current UTC date and authenticated GitHub actor, and appends one JSONL record. It commits through GITHUB_TOKEN; repository Actions permissions and branch rules must allow that push. User-supplied dates are not accepted.
+The workflow runs Rust tests, records the current UTC date and authenticated GitHub actor, and prepares an append-only JSONL record on a dedicated branch. It opens a pull request instead of pushing directly to `main`. A stable workflow run ID prevents duplicate records when a run is retried. User-supplied dates are not accepted.
 
 ## Data separation
 
-- data.json: synthetic graph experiment data.
-- activity-log.jsonl: append-only, manually reported genuine activity.
+- `data.json`: synthetic graph experiment data.
+- `activity-log.jsonl`: append-only, manually reported genuine activity.
 
 ## Automation
 
-Rust CI runs formatting, Clippy with warnings denied, tests and whitespace validation. It is read-only. Dependabot continues monitoring GitHub Actions.
+Rust CI verifies formatting, Clippy, tests and patch whitespace with read-only repository permissions. Markdown validation is also read-only. Dependabot monitors GitHub Actions.
 
 ## Contributing
 
@@ -63,4 +63,4 @@ Submit focused changes with tests. Never fabricate activity or represent synthet
 
 ## License
 
-ISC. See LICENSE.
+ISC. See [LICENSE](./LICENSE).
