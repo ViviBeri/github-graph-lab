@@ -141,14 +141,12 @@ fn parse_json_string(input: &str, cursor: &mut usize) -> Result<String, String> 
                             u16::from_str_radix(hex, 16).map_err(|_| "Invalid Unicode escape.")?;
                         *cursor = end;
                         let code = if (0xD800..=0xDBFF).contains(&first) {
-                            let escape_end =
-                                cursor.checked_add(2).ok_or("Invalid JSON escape.")?;
+                            let escape_end = cursor.checked_add(2).ok_or("Invalid JSON escape.")?;
                             if input.get(*cursor..escape_end) != Some(r#"\u"#) {
                                 return Err("Invalid Unicode surrogate pair.".into());
                             }
                             *cursor = escape_end;
-                            let low_end =
-                                cursor.checked_add(4).ok_or("Invalid JSON escape.")?;
+                            let low_end = cursor.checked_add(4).ok_or("Invalid JSON escape.")?;
                             let low_hex = input
                                 .get(*cursor..low_end)
                                 .ok_or("Incomplete Unicode surrogate pair.")?;
@@ -158,16 +156,13 @@ fn parse_json_string(input: &str, cursor: &mut usize) -> Result<String, String> 
                                 return Err("Invalid Unicode surrogate pair.".into());
                             }
                             *cursor = low_end;
-                            0x10000
-                                + (((first as u32) - 0xD800) << 10)
-                                + ((second as u32) - 0xDC00)
+                            0x10000 + (((first as u32) - 0xD800) << 10) + ((second as u32) - 0xDC00)
                         } else if (0xDC00..=0xDFFF).contains(&first) {
                             return Err("Unexpected low Unicode surrogate.".into());
                         } else {
                             first as u32
                         };
-                        let scalar =
-                            char::from_u32(code).ok_or("Invalid Unicode scalar.")?;
+                        let scalar = char::from_u32(code).ok_or("Invalid Unicode scalar.")?;
                         out.push(scalar);
                     }
                     _ => return Err("Invalid JSON escape.".into()),
@@ -538,5 +533,4 @@ mod tests {
         assert!(parse_record(r#"{"value":"\uDE00"}"#).is_err());
         assert!(parse_record(r#"{"value":"\uD83D\u0041"}"#).is_err());
     }
-
 }
