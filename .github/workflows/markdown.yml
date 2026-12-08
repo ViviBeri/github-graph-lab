@@ -14,7 +14,7 @@ on:
       - ".github/workflows/markdown.yml"
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: markdown-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -25,26 +25,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
-          token: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Fix Markdown formatting
-        run: npx --yes markdownlint-cli2@0.17.2 --fix "**/*.md"
-      - name: Commit Markdown fixes on the current branch
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_ACTOR_ID: ${{ github.actor_id }}
-        run: |
-          git config user.name "$GITHUB_ACTOR"
-          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
-          git add -- "*.md"
-          if ! git diff --cached --quiet; then
-            git commit -m "Fix Markdown lint issues"
-            git push origin HEAD
-          fi
       - name: Validate Markdown
         run: npx --yes markdownlint-cli2@0.17.2 "**/*.md"
