@@ -192,7 +192,10 @@ fn parse_record(line: &str) -> Result<BTreeMap<String, String>, String> {
         }
         skip_ws(&mut cursor);
         match bytes.get(cursor) {
-            Some(&b',') => cursor += 1,
+            Some(&b',') => {
+                cursor += 1;
+                after_comma = true;
+            },
             Some(&b'}') => {
                 cursor += 1;
                 break;
