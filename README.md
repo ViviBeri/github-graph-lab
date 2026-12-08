@@ -53,13 +53,25 @@ The workflow runs Rust tests, records the current UTC date and authenticated Git
 - `data.json`: synthetic graph experiment data.
 - `activity-log.jsonl`: append-only, manually reported genuine activity.
 
-## Automation
+## CI, security and repository protection
 
-Rust CI verifies formatting, Clippy, tests and patch whitespace. On same-repository pull requests, it may push a rustfmt-only commit to that pull request branch before validation; it never pushes formatting changes to main. Fork pull requests and scheduled runs are read-only. Markdown validation is read-only. Dependabot monitors GitHub Actions.
+The default branch is protected by the active **Protect main** repository ruleset.
+
+- Changes to the default branch must arrive through a pull request.
+- The required checks are **Format, lint and test** and **Lint Markdown**.
+- Pull request branches must be up to date before merging.
+- Force pushes and deletion of the default branch are blocked.
+- No bypass actors are configured. Required human approvals are set to zero so a solo maintainer is not blocked from merging after the required checks pass.
+
+Rust CI verifies formatting, Clippy, tests and patch whitespace. At workflow level it has read-only contents permission. Every same-repository pull-request formatting job receives `contents: write` permission; the commit and push occur only when rustfmt produces staged changes, and are limited to that pull-request branch. The quality job uses read-only permissions and disables persisted checkout credentials. Fork pull requests and scheduled runs do not receive the formatting write job.
+
+Markdown validation is read-only. The genuine-activity workflow receives contents and pull-request write permissions because it must create the activity branch and open a pull request; checkout credentials are not persisted and Git authentication is configured for the final Git operation.
+
+Dependabot checks both Cargo dependencies and GitHub Actions weekly. Dependency update pull requests should be reviewed, especially major-version updates, before merging.
 
 ## Contributing
 
-Submit focused changes with tests. Never fabricate activity or represent synthetic fixtures as genuine contributions.
+Submit focused changes with tests. Never fabricate activity or represent synthetic fixtures as genuine contributions. All changes to the default branch must follow the repository ruleset and pass its required status checks.
 
 ## License
 
