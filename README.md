@@ -2,7 +2,7 @@
 
 ## Explore · Preview · Validate
 
-A controlled Node.js lab for exploring date-based Git commits and GitHub contribution-grid coordinates.
+A controlled Node.js lab for exploring contribution-grid coordinates and recording genuine project activity.
 
 [![Repository maintenance](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/daily-maintenance.yml)
 [![Markdown validation](https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml/badge.svg?branch=main)](https://github.com/ViviBeri/github-graph-lab/actions/workflows/markdown.yml)
@@ -26,9 +26,9 @@ The default mode is **dry-run**. Nothing is committed or pushed unless you delib
 | --- | --- |
 | 53-week grid mapping | Maps week and weekday coordinates to configured dates |
 | Safe preview | Shows planned operations without modifying files or Git history |
-| Explicit execution | Requires `--execute` before local commits are created |
+| Simulation safety | Synthetic graph operations are preview-only |
 | Narrow file scope | Updates and stages only `data.json` |
-| Guarded push | Requires both `--execute` and `--push` |
+| Genuine activity log | Requires an explicit manual workflow submission |
 | Repository checks | Verifies the target branch, `origin` remote, and tracked-file state |
 | Automated maintenance | Runs syntax, formatting, dependency-audit, and repository-health checks |
 | Dependency monitoring | Dependabot monitors npm packages and GitHub Actions |
@@ -67,38 +67,30 @@ node index.js --example-pattern
 
 The preview prints planned dates and operations. It does not write to `data.json`, create commits, or push changes.
 
-## ⚙️ Execute locally
+## 🚫 Synthetic execution disabled
 
-Execution is opt-in. Review the configured date range and working tree first.
+The graph simulator is preview-only. Passing `--execute` is rejected; synthetic dates must never be converted into Git commits.
 
-```bash
-# Create local commits for one selected grid square
-node index.js --execute --mark=10,3
+## 📝 Genuine Activity Logging
 
-# Create eight local commits
-node index.js --execute --count=8
+To record work actually completed:
 
-# Execute the built-in example pattern
-node index.js --execute --example-pattern
-```
+1. Open the repository's **Actions** tab.
+2. Select **Log Genuine Project Activity**.
+3. Select **Run workflow** on the `main` branch.
+4. Enter a factual description of completed work (20–500 characters).
+5. Run the workflow.
 
-These commands create local commits only. They do not push automatically.
+The workflow installs locked dependencies, runs `npm test`, records the current UTC date and authenticated GitHub actor, then commits the append-only activity log using `GITHUB_TOKEN`. It does not accept user-supplied dates. A push requires repository Actions permissions and branch rules to permit it.
 
-### Push explicitly
+### Activity data separation
 
-To push a completed batch to `origin/main`, provide both flags:
+| File | Purpose |
+| --- | --- |
+| `data.json` | Synthetic graph experiment data |
+| `activity-log.jsonl` | Manually reported genuine project activity |
 
-```bash
-node index.js --execute --push --count=8
-```
-
-Execution is guarded by checks that require:
-
-- The current branch to be `main`.
-- An `origin` remote to be configured.
-- No staged changes or modifications to tracked files.
-
-Only `data.json` is staged; the script does not use `git add .`.
+Never mix synthetic fixtures with genuine activity records.
 
 ## 🗓️ Grid coordinates
 
@@ -142,7 +134,7 @@ The scheduled maintenance workflow is read-only with respect to repository conte
 ├── .github/
 │   ├── dependabot.yml
 │   └── workflows/
-├── tests/
+├── scripts/\n│   └── activity-log.js\n├── tests/
 ├── data.json
 ├── index.js
 ├── LICENSE
