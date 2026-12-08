@@ -8,7 +8,7 @@ on:
     - cron: "30 18 * * *"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: rust-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
@@ -18,10 +18,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
       - name: Install stable Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - name: Format Rust sources
+        run: cargo fmt --all
+      - name: Commit formatting changes on the current branch
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_ACTOR_ID: ${{ github.actor_id }}
+        run: |
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
+          git add -- src
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply rustfmt formatting"
+            git push origin HEAD
+          fi
       - name: Verify formatting
         run: cargo fmt --all -- --check
       - name: Run Clippy
