@@ -55,7 +55,7 @@ The workflow runs Rust tests, records the current UTC date and authenticated Git
 
 ## Automation
 
-Rust CI verifies formatting, Clippy, tests and patch whitespace with read-only repository permissions. Markdown validation is also read-only. Dependabot monitors GitHub Actions.
+Rust CI verifies formatting, Clippy, tests and patch whitespace. On same-repository pull requests, it may push a rustfmt-only commit to that pull request branch before validation; it never pushes formatting changes to main. Fork pull requests and scheduled runs are read-only. Markdown validation is read-only. Dependabot monitors GitHub Actions.
 
 ## Contributing
 
