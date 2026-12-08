@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-08  
 **Audited branch:** `main`  
-**Audited commit:** `e07bc3ce10533b0fdc9383ea42ee625cca9b9080`  
+**Audited commit:** `afede8f48eba02f0dd9a365780029314a720e564`  
 **Project version:** `1.1.0` (Cargo manifest)
 
 ## Current status
@@ -14,9 +14,9 @@ The Rust implementation is merged to `main`. The post-merge Rust CI and Markdown
 - The repository is public, uses `main` as its default branch, and is not archived.
 - The active `Protect main` ruleset (ID `28995282`) requires pull requests and the `Format, lint and test` and `Lint Markdown` checks. It requires branches to be up to date, blocks deletion and force pushes, and has no bypass actors.
 - Required approving review count is zero. The ruleset therefore does not enforce a human approval; maintainers must still review changes before merging.
-- Post-merge validation on `e07bc3ce10533b0fdc9383ea42ee625cca9b9080`:
-  - [Rust CI run](https://github.com/ViviBeri/github-graph-lab/actions/runs/48087742885)
-  - [Markdown validation run](https://github.com/ViviBeri/github-graph-lab/actions/runs/48087742944)
+- Post-merge validation on `afede8f48eba02f0dd9a365780029314a720e564`:
+  - [Rust CI run](https://github.com/ViviBeri/github-graph-lab/actions/runs/48088850324)
+  - [Markdown validation run](https://github.com/ViviBeri/github-graph-lab/actions/runs/48088850425)
 - Rust CI runs rustfmt verification, Clippy with warnings denied, and all-target/all-feature tests. Its `git diff --check` step only checks unstaged working-tree changes against the index; it does not detect whitespace errors already committed in the checked-out revision.
 - The Rust CI workflow grants repository write permission only to its same-repository formatting job. Its quality job is read-only and disables persisted checkout credentials.
 - The Markdown workflow is read-only.
