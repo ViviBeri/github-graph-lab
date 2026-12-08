@@ -6,7 +6,7 @@ on:
     branches: [main]
   schedule:
     - cron: "30 18 * * *"
-  workflow_dispatch:
+  workflow_dispatch
 permissions:
   contents: read
 concurrency:
@@ -21,12 +21,12 @@ jobs:
       contents: write
     steps:
       - name: Check out pull request branch
-        uses: actions/checkout@v7
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           ref: ${{ github.head_ref }}
           persist-credentials: true
       - name: Install stable Rust formatter
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # 2026-11-15
         with:
           components: rustfmt
       - name: Apply formatting
@@ -53,12 +53,12 @@ jobs:
       contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && github.event.pull_request.head.sha || github.head_ref || github.ref_name }}
           persist-credentials: false
       - name: Install stable Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # 2026-11-15
         with:
           components: rustfmt, clippy
       - name: Verify formatting
