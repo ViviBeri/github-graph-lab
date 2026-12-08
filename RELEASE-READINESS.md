@@ -17,7 +17,7 @@ This repository is buildable and its required CI checks passed on the audited ma
 - The latest audited merge commit passed Rust CI and Markdown validation:
   - [Rust CI run](https://github.com/ViviBeri/github-graph-lab/actions/runs/48016799366)
   - [Markdown validation run](https://github.com/ViviBeri/github-graph-lab/actions/runs/48016799426)
-- Rust CI runs rustfmt verification, Clippy with warnings denied, all-target/all-feature tests, and `git diff --check`.
+- Rust CI runs rustfmt verification, Clippy with warnings denied, and all-target/all-feature tests. Its `git diff --check` step only checks unstaged working-tree changes against the index; it does not detect whitespace errors already committed in the checked-out revision.
 - The Rust CI workflow grants repository write permission only to its same-repository formatting job. Its quality job is read-only and disables persisted checkout credentials.
 - The Markdown workflow is read-only.
 - The genuine-activity workflow has write permissions because it creates a dedicated activity branch and pull request. It disables persisted checkout credentials and configures Git authentication for the final Git operation.
