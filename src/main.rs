@@ -172,7 +172,9 @@ fn parse_record(line: &str) -> Result<BTreeMap<String, String>, String> {
     loop {
         skip_ws(&mut cursor);
         if bytes.get(cursor) == Some(&b'}') {
-            if after_comma { return Err("Trailing comma in JSON object.".into()); }
+            if after_comma {
+                return Err("Trailing comma in JSON object.".into());
+            }
             cursor += 1;
             break;
         }
