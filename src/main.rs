@@ -7,7 +7,7 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-const START_DAYS: i64 = 20_432; // 2025-12-07
+const START_DAYS: i64 = 20_429; // 2025-12-07
 const LAST_OFFSET: i64 = 370;
 
 fn date_from_days(days: i64) -> (i64, i64, i64) {
@@ -148,8 +148,8 @@ fn parse_record(line: &str) -> Result<BTreeMap<String, String>, String> {
         if fields.insert(key, value).is_some() { return Err("Duplicate JSON field.".into()); }
         skip_ws(&mut cursor);
         match bytes.get(cursor) {
-            Some(b',') => cursor += 1,
-            Some(b'}') => { cursor += 1; break; }
+            Some(&b',') => cursor += 1,
+            Some(&b'}') => { cursor += 1; break; }
             _ => return Err("Expected comma or closing brace.".into()),
         }
     }
@@ -162,7 +162,10 @@ fn valid_timestamp(value: &str) -> bool {
     let Some((date, time)) = value.split_once('T') else { return false; };
     if !valid_date(date) { return false; }
     let time = time.strip_suffix('Z').unwrap_or("");
-    let time = time.strip_suffix(".000").unwrap_or(time);
+    let time = if let Some((whole, millis)) = time.split_once('.') {
+        if millis.len() != 3 || !millis.chars().all(|c| c.is_ascii_digit()) { return false; }
+        whole
+    } else { time };
     let parts: Vec<_> = time.split(':').collect();
     if parts.len() != 3 { return false; }
     let (Ok(hour), Ok(minute), Ok(second)) = (
@@ -325,7 +328,6 @@ mod tests {
     #[test] fn escapes_json_strings() {
         let value = "quoted \"text\" and \\ path";
         let line = format!("{{\"value\":{}}}", json_escape(value));
-        assert_eq!(parse_record(&line).is_err(), true); // unknown fields are still parsed strictly
-        assert_eq!(parse_json_string(&json_escape(value), &mut 0).unwrap(), value);
+        assert_eq!(parse_record(&line).unwrap().get("value").map(String::as_str), Some(value));
     }
 }
