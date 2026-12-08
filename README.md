@@ -63,7 +63,7 @@ The default branch is protected by the active **Protect main** repository rulese
 - Force pushes and deletion of the default branch are blocked.
 - No bypass actors are configured. Required human approvals are set to zero so a solo maintainer is not blocked from merging after the required checks pass.
 
-Rust CI verifies formatting, Clippy, tests and patch whitespace. At workflow level it has read-only contents permission. Every same-repository pull-request formatting job receives `contents: write` permission; the commit and push occur only when rustfmt produces staged changes, and are limited to that pull-request branch. The quality job uses read-only permissions and disables persisted checkout credentials. Fork pull requests and scheduled runs do not receive the formatting write job.
+Rust CI verifies formatting, Clippy and tests. Its `git diff --check` step checks unstaged working-tree changes against the index; it does not validate whitespace errors already committed in the checked-out revision. At workflow level it has read-only contents permission. Every same-repository pull-request formatting job receives `contents: write` permission; the commit and push occur only when rustfmt produces staged changes, and are limited to that pull-request branch. The quality job uses read-only permissions and disables persisted checkout credentials. Fork pull requests and scheduled runs do not receive the formatting write job.
 
 Markdown validation is read-only. The genuine-activity workflow receives contents and pull-request write permissions because it must create the activity branch and open a pull request; checkout credentials are not persisted and Git authentication is configured for the final Git operation.
 
