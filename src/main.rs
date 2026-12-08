@@ -168,13 +168,16 @@ fn parse_record(line: &str) -> Result<BTreeMap<String, String>, String> {
     }
     cursor += 1;
     let mut fields = BTreeMap::new();
+    let mut after_comma = false;
     loop {
         skip_ws(&mut cursor);
         if bytes.get(cursor) == Some(&b'}') {
+            if after_comma { return Err("Trailing comma in JSON object.".into()); }
             cursor += 1;
             break;
         }
         let key = parse_json_string(line, &mut cursor)?;
+        after_comma = false;
         skip_ws(&mut cursor);
         if bytes.get(cursor) != Some(&b':') {
             return Err("Expected colon in JSON object.".into());
