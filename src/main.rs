@@ -41,10 +41,18 @@ fn date_text(days: i64) -> String {
 
 fn valid_date(value: &str) -> bool {
     let parts: Vec<_> = value.split('-').collect();
-    if parts.len() != 3 { return false; }
-    let parsed = (parts[0].parse::<i64>(), parts[1].parse::<i64>(), parts[2].parse::<i64>());
+    if parts.len() != 3 {
+        return false;
+    }
+    let parsed = (
+        parts[0].parse::<i64>(),
+        parts[1].parse::<i64>(),
+        parts[2].parse::<i64>(),
+    );
     if let (Ok(y), Ok(m), Ok(d)) = parsed {
-        if !(1..=12).contains(&m) || !(1..=31).contains(&d) { return false; }
+        if !(1..=12).contains(&m) || !(1..=31).contains(&d) {
+            return false;
+        }
         let days = ordinal(y, m, d);
         return date_text(days) == value;
     }
@@ -52,10 +60,16 @@ fn valid_date(value: &str) -> bool {
 }
 
 fn date_for(x: usize, y: usize) -> Result<String, String> {
-    if x > 52 { return Err("x must be an integer from 0 to 52.".into()); }
-    if y > 6 { return Err("y must be an integer from 0 to 6.".into()); }
+    if x > 52 {
+        return Err("x must be an integer from 0 to 52.".into());
+    }
+    if y > 6 {
+        return Err("y must be an integer from 0 to 6.".into());
+    }
     let offset = (x * 7 + y) as i64;
-    if offset > LAST_OFFSET { return Err("Square is outside the configured date range.".into()); }
+    if offset > LAST_OFFSET {
+        return Err("Square is outside the configured date range.".into());
+    }
     Ok(date_text(START_DAYS + offset))
 }
 
@@ -65,7 +79,10 @@ fn summary(value: &str) -> Result<String, String> {
     if !(20..=500).contains(&length) {
         return Err("Activity summary must contain 20–500 characters.".into());
     }
-    if value.chars().any(|c| c.is_control() && c != '\n' && c != '\r' && c != '\t') {
+    if value
+        .chars()
+        .any(|c| c.is_control() && c != '\n' && c != '\r' && c != '\t')
+    {
         return Err("Activity summary contains invalid control characters.".into());
     }
     Ok(value.to_owned())
@@ -90,11 +107,16 @@ fn json_escape(value: &str) -> String {
 
 fn parse_json_string(input: &str, cursor: &mut usize) -> Result<String, String> {
     let bytes = input.as_bytes();
-    if bytes.get(*cursor) != Some(&b'"') { return Err("Expected JSON string.".into()); }
+    if bytes.get(*cursor) != Some(&b'"') {
+        return Err("Expected JSON string.".into());
+    }
     *cursor += 1;
     let mut out = String::new();
     while *cursor < bytes.len() {
-        let ch = input[*cursor..].chars().next().ok_or("Invalid UTF-8 boundary.")?;
+        let ch = input[*cursor..]
+            .chars()
+            .next()
+            .ok_or("Invalid UTF-8 boundary.")?;
         *cursor += ch.len_utf8();
         match ch {
             '"' => return Ok(out),
@@ -102,15 +124,24 @@ fn parse_json_string(input: &str, cursor: &mut usize) -> Result<String, String> 
                 let escaped = *bytes.get(*cursor).ok_or("Incomplete JSON escape.")?;
                 *cursor += 1;
                 match escaped {
-                    b'"' => out.push('"'), b'\\' => out.push('\\'), b'/' => out.push('/'),
-                    b'b' => out.push('\u{0008}'), b'f' => out.push('\u{000c}'),
-                    b'n' => out.push('\n'), b'r' => out.push('\r'), b't' => out.push('\t'),
+                    b'"' => out.push('"'),
+                    b'\\' => out.push('\\'),
+                    b'/' => out.push('/'),
+                    b'b' => out.push('\u{0008}'),
+                    b'f' => out.push('\u{000c}'),
+                    b'n' => out.push('\n'),
+                    b'r' => out.push('\r'),
+                    b't' => out.push('\t'),
                     b'u' => {
                         let end = cursor.checked_add(4).ok_or("Invalid JSON escape.")?;
-                        let hex = input.get(*cursor..end).ok_or("Incomplete Unicode escape.")?;
-                        let code = u16::from_str_radix(hex, 16).map_err(|_| "Invalid Unicode escape.")?;
+                        let hex = input
+                            .get(*cursor..end)
+                            .ok_or("Incomplete Unicode escape.")?;
+                        let code =
+                            u16::from_str_radix(hex, 16).map_err(|_| "Invalid Unicode escape.")?;
                         *cursor = end;
-                        let scalar = char::from_u32(code as u32).ok_or("Invalid Unicode scalar.")?;
+                        let scalar =
+                            char::from_u32(code as u32).ok_or("Invalid Unicode scalar.")?;
                         out.push(scalar);
                     }
                     _ => return Err("Invalid JSON escape.".into()),
@@ -127,10 +158,14 @@ fn parse_record(line: &str) -> Result<BTreeMap<String, String>, String> {
     let mut cursor = 0;
     let bytes = line.as_bytes();
     let skip_ws = |cursor: &mut usize| {
-        while bytes.get(*cursor).is_some_and(u8::is_ascii_whitespace) { *cursor += 1; }
+        while bytes.get(*cursor).is_some_and(u8::is_ascii_whitespace) {
+            *cursor += 1;
+        }
     };
     skip_ws(&mut cursor);
-    if bytes.get(cursor) != Some(&b'{') { return Err("Expected JSON object.".into()); }
+    if bytes.get(cursor) != Some(&b'{') {
+        return Err("Expected JSON object.".into());
+    }
     cursor += 1;
     let mut fields = BTreeMap::new();
     loop {
@@ -141,53 +176,93 @@ fn parse_record(line: &str) -> Result<BTreeMap<String, String>, String> {
         }
         let key = parse_json_string(line, &mut cursor)?;
         skip_ws(&mut cursor);
-        if bytes.get(cursor) != Some(&b':') { return Err("Expected colon in JSON object.".into()); }
+        if bytes.get(cursor) != Some(&b':') {
+            return Err("Expected colon in JSON object.".into());
+        }
         cursor += 1;
         skip_ws(&mut cursor);
         let value = parse_json_string(line, &mut cursor)?;
-        if fields.insert(key, value).is_some() { return Err("Duplicate JSON field.".into()); }
+        if fields.insert(key, value).is_some() {
+            return Err("Duplicate JSON field.".into());
+        }
         skip_ws(&mut cursor);
         match bytes.get(cursor) {
             Some(&b',') => cursor += 1,
-            Some(&b'}') => { cursor += 1; break; }
+            Some(&b'}') => {
+                cursor += 1;
+                break;
+            }
             _ => return Err("Expected comma or closing brace.".into()),
         }
     }
     skip_ws(&mut cursor);
-    if cursor != bytes.len() { return Err("Trailing content after JSON object.".into()); }
+    if cursor != bytes.len() {
+        return Err("Trailing content after JSON object.".into());
+    }
     Ok(fields)
 }
 
 fn valid_timestamp(value: &str) -> bool {
-    let Some((date, time)) = value.split_once('T') else { return false; };
-    if !valid_date(date) { return false; }
+    let Some((date, time)) = value.split_once('T') else {
+        return false;
+    };
+    if !valid_date(date) {
+        return false;
+    }
     let time = time.strip_suffix('Z').unwrap_or("");
     let time = if let Some((whole, millis)) = time.split_once('.') {
-        if millis.len() != 3 || !millis.chars().all(|c| c.is_ascii_digit()) { return false; }
+        if millis.len() != 3 || !millis.chars().all(|c| c.is_ascii_digit()) {
+            return false;
+        }
         whole
-    } else { time };
+    } else {
+        time
+    };
     let parts: Vec<_> = time.split(':').collect();
-    if parts.len() != 3 { return false; }
+    if parts.len() != 3 {
+        return false;
+    }
     let (Ok(hour), Ok(minute), Ok(second)) = (
-        parts[0].parse::<u32>(), parts[1].parse::<u32>(), parts[2].parse::<u32>()
-    ) else { return false; };
+        parts[0].parse::<u32>(),
+        parts[1].parse::<u32>(),
+        parts[2].parse::<u32>(),
+    ) else {
+        return false;
+    };
     hour < 24 && minute < 60 && second < 60
 }
 
 fn validate_log(content: &str) -> Result<(), String> {
     for (index, line) in content.lines().enumerate() {
-        let record = parse_record(line).map_err(|_| format!("Invalid activity record on line {}.", index + 1))?;
-        let date = record.get("date").ok_or_else(|| format!("Missing date on line {}.", index + 1))?;
-        let timestamp = record.get("timestamp").ok_or_else(|| format!("Missing timestamp on line {}.", index + 1))?;
-        let actor = record.get("actor").ok_or_else(|| format!("Missing actor on line {}.", index + 1))?;
-        let activity = record.get("summary").ok_or_else(|| format!("Missing summary on line {}.", index + 1))?;
-        let source = record.get("source").ok_or_else(|| format!("Missing source on line {}.", index + 1))?;
-        if !valid_timestamp(timestamp) || timestamp.get(..10) != Some(date.as_str())
-            || !valid_date(date) || actor.trim().is_empty()
-            || summary(activity).is_err() || source != "workflow_dispatch" {
+        let record = parse_record(line)
+            .map_err(|_| format!("Invalid activity record on line {}.", index + 1))?;
+        let date = record
+            .get("date")
+            .ok_or_else(|| format!("Missing date on line {}.", index + 1))?;
+        let timestamp = record
+            .get("timestamp")
+            .ok_or_else(|| format!("Missing timestamp on line {}.", index + 1))?;
+        let actor = record
+            .get("actor")
+            .ok_or_else(|| format!("Missing actor on line {}.", index + 1))?;
+        let activity = record
+            .get("summary")
+            .ok_or_else(|| format!("Missing summary on line {}.", index + 1))?;
+        let source = record
+            .get("source")
+            .ok_or_else(|| format!("Missing source on line {}.", index + 1))?;
+        if !valid_timestamp(timestamp)
+            || timestamp.get(..10) != Some(date.as_str())
+            || !valid_date(date)
+            || actor.trim().is_empty()
+            || summary(activity).is_err()
+            || source != "workflow_dispatch"
+        {
             return Err(format!("Invalid activity record on line {}.", index + 1));
         }
-        if record.keys().any(|key| !["date", "timestamp", "actor", "summary", "source", "run_id"].contains(&key.as_str())) {
+        if record.keys().any(|key| {
+            !["date", "timestamp", "actor", "summary", "source", "run_id"].contains(&key.as_str())
+        }) {
             return Err(format!("Unexpected field on line {}.", index + 1));
         }
     }
@@ -195,10 +270,13 @@ fn validate_log(content: &str) -> Result<(), String> {
 }
 
 fn log_activity() -> Result<(), String> {
-    let activity = summary(&env::var("ACTIVITY_SUMMARY").map_err(|_| "ACTIVITY_SUMMARY is required.")?)?;
+    let activity =
+        summary(&env::var("ACTIVITY_SUMMARY").map_err(|_| "ACTIVITY_SUMMARY is required.")?)?;
     let actor = env::var("GITHUB_ACTOR").map_err(|_| "GITHUB_ACTOR is required.")?;
     let run_id = env::var("GITHUB_RUN_ID").map_err(|_| "GITHUB_RUN_ID is required.")?;
-    if actor.trim().is_empty() || run_id.trim().is_empty() { return Err("A valid actor and workflow run ID are required.".into()); }
+    if actor.trim().is_empty() || run_id.trim().is_empty() {
+        return Err("A valid actor and workflow run ID are required.".into());
+    }
 
     let path = Path::new("activity-log.jsonl");
     let existing = match fs::read_to_string(path) {
@@ -215,26 +293,44 @@ fn log_activity() -> Result<(), String> {
         }
     }
 
-    let seconds = SystemTime::now().duration_since(UNIX_EPOCH).map_err(|e| e.to_string())?.as_secs() as i64;
+    let seconds = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|e| e.to_string())?
+        .as_secs() as i64;
     let day = seconds.div_euclid(86_400);
     let remainder = seconds.rem_euclid(86_400);
     let date = date_text(day);
-    let timestamp = format!("{date}T{:02}:{:02}:{:02}Z", remainder / 3600, (remainder % 3600) / 60, remainder % 60);
+    let timestamp = format!(
+        "{date}T{:02}:{:02}:{:02}Z",
+        remainder / 3600,
+        (remainder % 3600) / 60,
+        remainder % 60
+    );
     let line = format!(
         "{{\"date\":{},\"timestamp\":{},\"actor\":{},\"summary\":{},\"source\":\"workflow_dispatch\",\"run_id\":{}}}\n",
         json_escape(&date), json_escape(&timestamp), json_escape(actor.trim()), json_escape(&activity), json_escape(&run_id)
     );
-    let mut file = OpenOptions::new().create(true).append(true).open(path).map_err(|e| e.to_string())?;
+    let mut file = OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+        .map_err(|e| e.to_string())?;
     file.write_all(line.as_bytes()).map_err(|e| e.to_string())?;
     println!("Prepared genuine activity record for {date}.");
     Ok(())
 }
 
 fn preview_count(count: usize) -> Result<(), String> {
-    if count == 0 || count > 371 { return Err("n must be between 1 and 371.".into()); }
+    if count == 0 || count > 371 {
+        return Err("n must be between 1 and 371.".into());
+    }
     println!("Contribution graph experiment\nMode: DRY RUN\nDate range: 2025-12-07 to 2026-12-12");
     for index in 0..count {
-        let offset = if count == 1 { 0 } else { index * 370 / (count - 1) };
+        let offset = if count == 1 {
+            0
+        } else {
+            index * 370 / (count - 1)
+        };
         let x = offset / 7;
         let y = offset % 7;
         let date = date_for(x, y)?;
@@ -247,21 +343,36 @@ fn preview_count(count: usize) -> Result<(), String> {
 fn run() -> Result<(), String> {
     let args: Vec<String> = env::args().skip(1).collect();
     if args.iter().any(|arg| arg == "--execute" || arg == "--push") {
-        return Err("Synthetic graph simulations are preview-only; --execute and --push are disabled.".into());
+        return Err(
+            "Synthetic graph simulations are preview-only; --execute and --push are disabled."
+                .into(),
+        );
     }
-    if args.first().is_some_and(|arg| arg == "activity-log") { return log_activity(); }
+    if args.first().is_some_and(|arg| arg == "activity-log") {
+        return log_activity();
+    }
     if let Some(value) = args.iter().find_map(|arg| arg.strip_prefix("--mark=")) {
         let coordinates: Vec<_> = value.split(',').collect();
-        if coordinates.len() != 2 { return Err("Use --mark=x,y.".into()); }
-        let x = coordinates[0].parse().map_err(|_| "x must be an integer from 0 to 52.")?;
-        let y = coordinates[1].parse().map_err(|_| "y must be an integer from 0 to 6.")?;
+        if coordinates.len() != 2 {
+            return Err("Use --mark=x,y.".into());
+        }
+        let x = coordinates[0]
+            .parse()
+            .map_err(|_| "x must be an integer from 0 to 52.")?;
+        let y = coordinates[1]
+            .parse()
+            .map_err(|_| "y must be an integer from 0 to 6.")?;
         let date = date_for(x, y)?;
-        println!("Contribution graph experiment\nMode: DRY RUN\nDate range: 2025-12-07 to 2026-12-12");
+        println!(
+            "Contribution graph experiment\nMode: DRY RUN\nDate range: 2025-12-07 to 2026-12-12"
+        );
         println!("[DRY RUN] {date} — Graph experiment {date} ({x},{y})\n[DRY RUN] 1 commits planned. Nothing changed.");
         return Ok(());
     }
     if args.iter().any(|arg| arg == "--example-pattern") {
-        println!("Contribution graph experiment\nMode: DRY RUN\nDate range: 2025-12-07 to 2026-12-12");
+        println!(
+            "Contribution graph experiment\nMode: DRY RUN\nDate range: 2025-12-07 to 2026-12-12"
+        );
         let mut total = 0;
         for y in 0..7 {
             let x = y * 2;
@@ -272,8 +383,12 @@ fn run() -> Result<(), String> {
         println!("[DRY RUN] {total} commits planned. Nothing changed.");
         return Ok(());
     }
-    let count = args.iter().find_map(|arg| arg.strip_prefix("--count=")).unwrap_or("5")
-        .parse::<usize>().map_err(|_| "n must be a positive integer.")?;
+    let count = args
+        .iter()
+        .find_map(|arg| arg.strip_prefix("--count="))
+        .unwrap_or("5")
+        .parse::<usize>()
+        .map_err(|_| "n must be a positive integer.")?;
     preview_count(count)
 }
 
@@ -290,44 +405,58 @@ mod tests {
 
     const RECORD: &str = "{\"date\":\"2026-12-08\",\"timestamp\":\"2026-12-08T10:30:00Z\",\"actor\":\"dev\",\"summary\":\"Completed meaningful engineering work today.\",\"source\":\"workflow_dispatch\"}";
 
-    #[test] fn maps_grid_edges() {
+    #[test]
+    fn maps_grid_edges() {
         assert_eq!(date_for(0, 0).unwrap(), "2025-12-07");
         assert_eq!(date_for(52, 6).unwrap(), "2026-12-12");
     }
-    #[test] fn rejects_bad_coordinates() {
+    #[test]
+    fn rejects_bad_coordinates() {
         assert!(date_for(53, 0).is_err());
         assert!(date_for(0, 7).is_err());
     }
-    #[test] fn validates_real_dates_and_timestamps() {
+    #[test]
+    fn validates_real_dates_and_timestamps() {
         assert!(valid_date("2026-02-28"));
         assert!(!valid_date("2026-02-30"));
         assert!(valid_timestamp("2026-12-08T10:30:00Z"));
         assert!(valid_timestamp("2026-12-08T10:30:00.000Z"));
         assert!(!valid_timestamp("2026-99-99T99:99:99Z"));
     }
-    #[test] fn validates_activity_summary() {
+    #[test]
+    fn validates_activity_summary() {
         assert!(summary("short").is_err());
         assert!(summary(&"x".repeat(501)).is_err());
         assert!(summary("Completed meaningful engineering work today.").is_ok());
     }
-    #[test] fn parses_complete_json_and_rejects_malformed_records() {
+    #[test]
+    fn parses_complete_json_and_rejects_malformed_records() {
         assert!(parse_record(RECORD).is_ok());
         assert!(parse_record(&RECORD.replace("}", ",}")).is_err());
         assert!(parse_record(&format!("{RECORD} trailing")).is_err());
         assert!(parse_record(&RECORD.replace("dev", "dev\",\"actor\":\"attacker")).is_err());
     }
-    #[test] fn validates_historical_millisecond_timestamps() {
+    #[test]
+    fn validates_historical_millisecond_timestamps() {
         let legacy = RECORD.replace("10:30:00Z", "10:30:00.000Z");
         assert!(validate_log(&legacy).is_ok());
     }
-    #[test] fn rejects_synthetic_and_impossible_records() {
+    #[test]
+    fn rejects_synthetic_and_impossible_records() {
         assert!(validate_log(RECORD).is_ok());
         assert!(validate_log(&RECORD.replace("workflow_dispatch", "synthetic")).is_err());
         assert!(validate_log(&RECORD.replace("2026-12-08", "2026-99-99")).is_err());
     }
-    #[test] fn escapes_json_strings() {
+    #[test]
+    fn escapes_json_strings() {
         let value = "quoted \"text\" and \\ path";
         let line = format!("{{\"value\":{}}}", json_escape(value));
-        assert_eq!(parse_record(&line).unwrap().get("value").map(String::as_str), Some(value));
+        assert_eq!(
+            parse_record(&line)
+                .unwrap()
+                .get("value")
+                .map(String::as_str),
+            Some(value)
+        );
     }
 }
