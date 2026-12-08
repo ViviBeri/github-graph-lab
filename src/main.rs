@@ -179,7 +179,6 @@ fn parse_record(line: &str) -> Result<BTreeMap<String, String>, String> {
             break;
         }
         let key = parse_json_string(line, &mut cursor)?;
-        after_comma = false;
         skip_ws(&mut cursor);
         if bytes.get(cursor) != Some(&b':') {
             return Err("Expected colon in JSON object.".into());
@@ -217,7 +216,7 @@ fn valid_timestamp(value: &str) -> bool {
     if !valid_date(date) {
         return false;
     }
-    let time = time.strip_suffix('Z').unwrap_or("");
+    let Some(time) = time.strip_suffix('Z') else { return false; };
     let time = if let Some((whole, millis)) = time.split_once('.') {
         if millis.len() != 3 || !millis.chars().all(|c| c.is_ascii_digit()) {
             return false;
