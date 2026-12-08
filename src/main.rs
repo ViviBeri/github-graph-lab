@@ -251,7 +251,9 @@ fn validate_log(content: &str) -> Result<(), String> {
         if record.len() != required.len()
             || required.iter().any(|field| !record.contains_key(*field))
         {
-            return Err(format!("Missing or unexpected field on line {line_number}."));
+            return Err(format!(
+                "Missing or unexpected field on line {line_number}."
+            ));
         }
         let date = &record["date"];
         let timestamp = &record["timestamp"];
@@ -268,7 +270,9 @@ fn validate_log(content: &str) -> Result<(), String> {
             || run_id.trim().is_empty()
             || !seen_run_ids.insert(run_id)
         {
-            return Err(format!("Invalid or duplicate activity record on line {line_number}."));
+            return Err(format!(
+                "Invalid or duplicate activity record on line {line_number}."
+            ));
         }
     }
     Ok(())
@@ -472,10 +476,10 @@ mod tests {
         );
         assert!(validate_log(&with_run_id.replace(r#","actor":"dev""#, "")).is_err());
         assert!(validate_log(&with_run_id.replace("}", r#","unexpected":"value"}"#)).is_err());
-        assert!(validate_log(&with_run_id.replace(
-            "2026-12-08T10:30:00Z",
-            "2026-12-07T10:30:00Z",
-        )).is_err());
+        assert!(validate_log(
+            &with_run_id.replace("2026-12-08T10:30:00Z", "2026-12-07T10:30:00Z",)
+        )
+        .is_err());
     }
 
     #[test]
