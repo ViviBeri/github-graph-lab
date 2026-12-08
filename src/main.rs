@@ -195,7 +195,7 @@ fn parse_record(line: &str) -> Result<BTreeMap<String, String>, String> {
             Some(&b',') => {
                 cursor += 1;
                 after_comma = true;
-            },
+            }
             Some(&b'}') => {
                 cursor += 1;
                 break;
