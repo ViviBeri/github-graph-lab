@@ -370,18 +370,43 @@ fn preview_count(count: usize) -> Result<(), String> {
     Ok(())
 }
 
-fn run() -> Result<(), String> {
-    let args: Vec<String> = env::args().skip(1).collect();
+#[derive(Debug, PartialEq, Eq)]
+enum Command {
+    ActivityLog,
+    PreviewCount(usize),
+    Mark(usize, usize),
+    ExamplePattern,
+}
+
+fn parse_args(args: &[String]) -> Result<Command, String> {
     if args.iter().any(|arg| arg == "--execute" || arg == "--push") {
         return Err(
             "Synthetic graph simulations are preview-only; --execute and --push are disabled."
                 .into(),
         );
     }
-    if args.first().is_some_and(|arg| arg == "activity-log") {
-        return log_activity();
+
+    if args.is_empty() {
+        return Ok(Command::PreviewCount(5));
     }
-    if let Some(value) = args.iter().find_map(|arg| arg.strip_prefix("--mark=")) {
+
+    if args[0] == "activity-log" {
+        return if args.len() == 1 {
+            Ok(Command::ActivityLog)
+        } else {
+            Err("The activity-log command does not accept arguments.".into())
+        };
+    }
+
+    if args.len() != 1 {
+        return Err("Choose exactly one preview mode.".into());
+    }
+
+    let arg = &args[0];
+    if arg == "--example-pattern" {
+        return Ok(Command::ExamplePattern);
+    }
+    if let Some(value) = arg.strip_prefix("--mark=") {
         let coordinates: Vec<_> = value.split(',').collect();
         if coordinates.len() != 2 {
             return Err("Use --mark=x,y.".into());
@@ -392,34 +417,49 @@ fn run() -> Result<(), String> {
         let y = coordinates[1]
             .parse()
             .map_err(|_| "y must be an integer from 0 to 6.")?;
-        let date = date_for(x, y)?;
-        println!(
-            "Contribution graph experiment\nMode: DRY RUN\nDate range: 2025-12-07 to 2026-12-12"
-        );
-        println!("[DRY RUN] {date} — Graph experiment {date} ({x},{y})\n[DRY RUN] 1 commits planned. Nothing changed.");
-        return Ok(());
+        return Ok(Command::Mark(x, y));
     }
-    if args.iter().any(|arg| arg == "--example-pattern") {
-        println!(
-            "Contribution graph experiment\nMode: DRY RUN\nDate range: 2025-12-07 to 2026-12-12"
-        );
-        let mut total = 0;
-        for y in 0..7 {
-            let x = y * 2;
-            let date = date_for(x, y)?;
-            println!("[DRY RUN] {date} — Graph experiment {date} ({x},{y})");
-            total += 1;
+    if let Some(value) = arg.strip_prefix("--count=") {
+        let count = value
+            .parse::<usize>()
+            .map_err(|_| "n must be a positive integer.")?;
+        if count == 0 || count > 371 {
+            return Err("n must be between 1 and 371.".into());
         }
-        println!("[DRY RUN] {total} commits planned. Nothing changed.");
-        return Ok(());
+        return Ok(Command::PreviewCount(count));
     }
-    let count = args
-        .iter()
-        .find_map(|arg| arg.strip_prefix("--count="))
-        .unwrap_or("5")
-        .parse::<usize>()
-        .map_err(|_| "n must be a positive integer.")?;
-    preview_count(count)
+
+    Err(format!("Unknown argument: {arg:?}."))
+}
+
+fn run() -> Result<(), String> {
+    let args: Vec<String> = env::args().skip(1).collect();
+    match parse_args(&args)? {
+        Command::ActivityLog => log_activity(),
+        Command::PreviewCount(count) => preview_count(count),
+        Command::Mark(x, y) => {
+            let date = date_for(x, y)?;
+            println!(
+                "Contribution graph experiment\\nMode: DRY RUN\\nDate range: 2025-12-07 to 2026-12-12"
+            );
+            println!(
+                "[DRY RUN] {date} — Graph experiment {date} ({x},{y})\\n[DRY RUN] 1 commits planned. Nothing changed."
+            );
+            Ok(())
+        }
+        Command::ExamplePattern => {
+            println!(
+                "Contribution graph experiment\\nMode: DRY RUN\\nDate range: 2025-12-07 to 2026-12-12"
+            );
+            for y in 0..7 {
+                let x = y * 2;
+                let date = date_for(x, y)?;
+                println!("[DRY RUN] {date} — Graph experiment {date} ({x},{y})");
+            }
+            println!("[DRY RUN] 7 commits planned. Nothing changed.");
+            Ok(())
+        }
+    }
 }
 
 fn main() {
@@ -434,6 +474,46 @@ mod tests {
     use super::*;
 
     const RECORD: &str = "{\"date\":\"2026-12-08\",\"timestamp\":\"2026-12-08T10:30:00Z\",\"actor\":\"dev\",\"summary\":\"Completed meaningful engineering work today.\",\"source\":\"workflow_dispatch\",\"run_id\":\"test-run\"}";
+
+    #[test]
+    fn parses_supported_commands_and_rejects_invalid_arguments() {
+        assert_eq!(parse_args(&[]), Ok(Command::PreviewCount(5)));
+        assert_eq!(
+            parse_args(&["--count=8".into()]),
+            Ok(Command::PreviewCount(8))
+        );
+        assert_eq!(parse_args(&["--mark=1,2".into()]), Ok(Command::Mark(1, 2)));
+        assert_eq!(
+            parse_args(&["--example-pattern".into()]),
+            Ok(Command::ExamplePattern)
+        );
+        assert_eq!(
+            parse_args(&["activity-log".into()]),
+            Ok(Command::ActivityLog)
+        );
+        assert!(parse_args(&["--unknown".into()])
+            .unwrap_err()
+            .contains("Unknown argument"));
+        assert!(parse_args(&["--count=5".into(), "--example-pattern".into()]).is_err());
+        assert!(parse_args(&["activity-log".into(), "--count=2".into()]).is_err());
+        assert!(parse_args(&["--mark=1,2,3".into()]).is_err());
+        assert!(parse_args(&["--count=0".into()]).is_err());
+        assert!(parse_args(&["--count=372".into()]).is_err());
+    }
+
+    #[test]
+    fn escapes_control_characters_in_unknown_argument_errors() {
+        let error = parse_args(&["--unknown\\nextra".into()]).unwrap_err();
+        assert_eq!(error, "Unknown argument: \"--unknown\\nextra\".");
+    }
+
+    #[test]
+    fn preserves_dedicated_synthetic_execution_diagnostic() {
+        let message =
+            "Synthetic graph simulations are preview-only; --execute and --push are disabled.";
+        assert_eq!(parse_args(&["--execute".into()]).unwrap_err(), message);
+        assert_eq!(parse_args(&["--push".into()]).unwrap_err(), message);
+    }
 
     #[test]
     fn maps_grid_edges() {
