@@ -370,14 +370,41 @@ fn preview_count(count: usize) -> Result<(), String> {
     Ok(())
 }
 
-fn run() -> Result<(), String> {
-    let args: Vec<String> = env::args().skip(1).collect();
+fn validate_args(args: &[String]) -> Result<(), String> {
     if args.iter().any(|arg| arg == "--execute" || arg == "--push") {
         return Err(
             "Synthetic graph simulations are preview-only; --execute and --push are disabled."
                 .into(),
         );
     }
+
+    if args.first().is_some_and(|arg| arg == "activity-log") {
+        return if args.len() == 1 {
+            Ok(())
+        } else {
+            Err("The activity-log command does not accept arguments.".into())
+        };
+    }
+
+    let mut mode_selected = false;
+    for arg in args {
+        let supported = arg == "--example-pattern"
+            || arg.starts_with("--mark=")
+            || arg.starts_with("--count=");
+        if !supported {
+            return Err(format!("Unknown argument: {arg}."));
+        }
+        if mode_selected {
+            return Err("Choose only one preview mode: --mark, --count, or --example-pattern.".into());
+        }
+        mode_selected = true;
+    }
+    Ok(())
+}
+
+fn run() -> Result<(), String> {
+    let args: Vec<String> = env::args().skip(1).collect();
+    validate_args(&args)?;
     if args.first().is_some_and(|arg| arg == "activity-log") {
         return log_activity();
     }
@@ -434,6 +461,29 @@ mod tests {
     use super::*;
 
     const RECORD: &str = "{\"date\":\"2026-12-08\",\"timestamp\":\"2026-12-08T10:30:00Z\",\"actor\":\"dev\",\"summary\":\"Completed meaningful engineering work today.\",\"source\":\"workflow_dispatch\",\"run_id\":\"test-run\"}";
+
+    #[test]
+    fn rejects_unknown_and_conflicting_arguments() {
+        assert!(validate_args(&["--unknown".into()]).is_err());
+        assert!(validate_args(&["--count=5".into(), "--example-pattern".into()]).is_err());
+        assert!(validate_args(&["--mark=1,2".into(), "--count=3".into()]).is_err());
+        assert!(validate_args(&["activity-log".into(), "--count=2".into()]).is_err());
+    }
+
+    #[test]
+    fn accepts_supported_single_argument_modes() {
+        assert!(validate_args(&[]).is_ok());
+        assert!(validate_args(&["--count=5".into()]).is_ok());
+        assert!(validate_args(&["--mark=1,2".into()]).is_ok());
+        assert!(validate_args(&["--example-pattern".into()]).is_ok());
+        assert!(validate_args(&["activity-log".into()]).is_ok());
+    }
+
+    #[test]
+    fn keeps_synthetic_execution_disabled() {
+        assert!(validate_args(&["--execute".into()]).is_err());
+        assert!(validate_args(&["--push".into()]).is_err());
+    }
 
     #[test]
     fn maps_grid_edges() {
