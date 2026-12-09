@@ -388,14 +388,15 @@ fn validate_args(args: &[String]) -> Result<(), String> {
 
     let mut mode_selected = false;
     for arg in args {
-        let supported = arg == "--example-pattern"
-            || arg.starts_with("--mark=")
-            || arg.starts_with("--count=");
+        let supported =
+            arg == "--example-pattern" || arg.starts_with("--mark=") || arg.starts_with("--count=");
         if !supported {
             return Err(format!("Unknown argument: {arg}."));
         }
         if mode_selected {
-            return Err("Choose only one preview mode: --mark, --count, or --example-pattern.".into());
+            return Err(
+                "Choose only one preview mode: --mark, --count, or --example-pattern.".into(),
+            );
         }
         mode_selected = true;
     }
