@@ -12,6 +12,13 @@
 - `data.json` is an experiment dataset. Its date keys and grid coordinates must not be treated as proof of work performed on those dates.
 - The repository's own CLI deliberately supports date-based commit experiments. Using that capability to fill every blank day would create a misleading contribution history.
 
+## CI verification — 2026-12-09
+
+- Scheduled Rust CI run [#118](https://github.com/ViviBeri/github-graph-lab/actions/runs/48224132859) completed successfully.
+- The run's `Format, lint and test` job checked out `main` and its log recorded the checked-out HEAD as `afede8f48eba02f0dd9a365780029314a720e564`. This was verified from the checkout step and the subsequent `git log -1 --format=%H` output in [job 148031463496](https://github.com/ViviBeri/github-graph-lab/actions/runs/48224132859/job/148031463496).
+- The run used `.github/workflows/daily-maintenance.yml` and completed on 2026-12-09.
+- This verifies the scheduled CI execution only. It is not evidence of manual development activity and is not recorded as a genuine activity-log entry.
+
 ## Decision
 
 No commits have been manufactured for empty dates. No historical dates have been rewritten. This audit is recorded as a present-day repository change.
