@@ -478,11 +478,22 @@ mod tests {
     #[test]
     fn parses_supported_commands_and_rejects_invalid_arguments() {
         assert_eq!(parse_args(&[]), Ok(Command::PreviewCount(5)));
-        assert_eq!(parse_args(&["--count=8".into()]), Ok(Command::PreviewCount(8)));
+        assert_eq!(
+            parse_args(&["--count=8".into()]),
+            Ok(Command::PreviewCount(8))
+        );
         assert_eq!(parse_args(&["--mark=1,2".into()]), Ok(Command::Mark(1, 2)));
-        assert_eq!(parse_args(&["--example-pattern".into()]), Ok(Command::ExamplePattern));
-        assert_eq!(parse_args(&["activity-log".into()]), Ok(Command::ActivityLog));
-        assert!(parse_args(&["--unknown".into()]).unwrap_err().contains("Unknown argument"));
+        assert_eq!(
+            parse_args(&["--example-pattern".into()]),
+            Ok(Command::ExamplePattern)
+        );
+        assert_eq!(
+            parse_args(&["activity-log".into()]),
+            Ok(Command::ActivityLog)
+        );
+        assert!(parse_args(&["--unknown".into()])
+            .unwrap_err()
+            .contains("Unknown argument"));
         assert!(parse_args(&["--count=5".into(), "--example-pattern".into()]).is_err());
         assert!(parse_args(&["activity-log".into(), "--count=2".into()]).is_err());
         assert!(parse_args(&["--mark=1,2,3".into()]).is_err());
