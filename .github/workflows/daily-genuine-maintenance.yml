@@ -33,7 +33,7 @@ jobs:
       - name: Prepare the daily maintenance branch
         run: |
           BRANCH="automation/daily-readme-timestamp"
-          git fetch origin "$BRANCH"
+          git fetch origin "$BRANCH" || true
           git switch --force-create "$BRANCH" origin/main
 
       - name: Apply Rust formatting
@@ -71,7 +71,7 @@ jobs:
           fi
 
           git commit -m "Update daily maintenance timestamp"
-          git push --force-with-lease --set-upstream origin "$BRANCH"
+          git push --force --set-upstream origin "$BRANCH"
 
           PR_NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
           if [ -z "$PR_NUMBER" ]; then
