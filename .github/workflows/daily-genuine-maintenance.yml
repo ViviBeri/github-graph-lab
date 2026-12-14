@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   maintenance:
-    name: Validate and prepare real maintenance changes
+    name: Validate and record daily maintenance
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
@@ -30,6 +30,12 @@ jobs:
           toolchain: stable
           components: rustfmt, clippy
 
+      - name: Prepare the daily maintenance branch
+        run: |
+          BRANCH="automation/daily-readme-timestamp"
+          git fetch origin "$BRANCH"
+          git switch --force-create "$BRANCH" origin/main
+
       - name: Apply Rust formatting
         run: cargo fmt --all
 
@@ -42,28 +48,38 @@ jobs:
       - name: Run tests
         run: cargo test --all-targets --all-features
 
-      - name: Prepare maintenance pull request
+      - name: Update README maintenance timestamp
+        run: |
+          STAMP="$(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          sed -i "s|<!-- DAILY_MAINTENANCE_TIMESTAMP -->.*<!-- /DAILY_MAINTENANCE_TIMESTAMP -->|<!-- DAILY_MAINTENANCE_TIMESTAMP -->${STAMP}<!-- /DAILY_MAINTENANCE_TIMESTAMP -->|" README.md
+
+      - name: Commit and publish daily maintenance
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_ACTOR_ID: ${{ github.actor_id }}
-          RUN_DATE: ${{ github.run_id }}
         run: |
-          if git diff --quiet; then
-            echo "No maintenance changes are needed; no commit will be created."
-            exit 0
-          fi
-
-          BRANCH="automation/daily-maintenance-${GITHUB_RUN_ID}"
-          git switch -c "$BRANCH"
+          BRANCH="automation/daily-readme-timestamp"
           git config user.name "$GITHUB_ACTOR"
           git config user.email "${GITHUB_ACTOR_ID}+${GITHUB_ACTOR}@users.noreply.github.com"
           git add -u
-          git commit -m "Apply daily Rust maintenance"
-          git push --set-upstream origin "$BRANCH"
+          git add README.md
 
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "Apply daily Rust maintenance" \
-            --body "Automated maintenance change produced by rustfmt after the Rust quality checks passed. Review the diff before merging."
+          if git diff --cached --quiet; then
+            echo "No README or formatting change was produced."
+            exit 0
+          fi
+
+          git commit -m "Update daily maintenance timestamp"
+          git push --force-with-lease --set-upstream origin "$BRANCH"
+
+          PR_NUMBER="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$PR_NUMBER" ]; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "Record daily maintenance timestamp" \
+              --body "Updates the README with the UTC time of the latest successful formatting, Clippy, and test run. Review and merge this pull request to update the default branch."
+          else
+            echo "Updated existing daily maintenance PR #$PR_NUMBER."
+          fi
