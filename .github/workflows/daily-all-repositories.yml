@@ -1,0 +1,220 @@
+name: Daily timestamps across owned repositories
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-all-repository-timestamps
+  cancel-in-progress: false
+
+jobs:
+  update-repositories:
+    name: Refresh repository maintenance timestamps
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.REPO_MAINTENANCE_TOKEN }}
+    steps:
+      - name: Validate cross-repository token
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Add REPO_MAINTENANCE_TOKEN in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          gh auth status
+
+      - name: Refresh timestamps in all owned repositories
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          repos=(
+            "ViviBeri/webcraft-pro"
+            "ViviBeri/gradecalc-app"
+            "ViviBeri/github-graph-lab"
+            "ViviBeri/quelor"
+            "ViviBeri/MEP-Design-Sheets"
+            "ViviBeri/home-assistant.io"
+            "ViviBeri/Contribute-To-This-Project"
+            "ViviBeri/github-readme-stats-action"
+            "ViviBeri/Get-Pair-Extraordinaire"
+            "ViviBeri/mobile-app"
+            "ViviBeri/recruitment-platform"
+            "ViviBeri/FreeCAD-HVAC"
+            "ViviBeri/Earthing"
+            "ViviBeri/android"
+            "ViviBeri/ViviBeri"
+            "ViviBeri/BharatMLStack"
+            "ViviBeri/GElectrical"
+            "ViviBeri/core"
+            "ViviBeri/Awesome-Profile-README-templates"
+            "ViviBeri/nexora-ai"
+            "ViviBeri/portfolio"
+            "ViviBeri/tax-business"
+            "ViviBeri/github-stats-extended"
+            "ViviBeri/LeadFlow"
+            "ViviBeri/server"
+            "ViviBeri/openmed"
+            "ViviBeri/OneClick-AI-Cover"
+            "ViviBeri/social-media-hacker-list"
+            "ViviBeri/S.P.L.U.R.T-tg"
+          )
+
+          branch="automation/daily-readme-timestamp"
+          stamp="$(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M:%S IST')"
+          updated=0
+          pull_requests=0
+          skipped=0
+          failed=0
+
+          update_readme() {
+            local repository="$1"
+            local target_branch="$2"
+            local readme_json="$3"
+            local path sha encoded payload
+
+            path="$(jq -r '.path' <<<"$readme_json")"
+            sha="$(jq -r '.sha' <<<"$readme_json")"
+            encoded="$(jq -r '.content' <<<"$readme_json" | tr -d '\n')"
+
+            if ! printf '%s' "$encoded" | base64 --decode > "$RUNNER_TEMP/readme.md"; then
+              return 1
+            fi
+
+            python3 - "$RUNNER_TEMP/readme.md" "$stamp" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          path = Path(sys.argv[1])
+          stamp = sys.argv[2]
+          text = path.read_text(encoding="utf-8")
+          start = "<!-- DAILY_MAINTENANCE_TIMESTAMP -->"
+          end = "<!-- /DAILY_MAINTENANCE_TIMESTAMP -->"
+          replacement = f"{start}{stamp}{end}"
+
+          if start in text and end in text:
+              pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
+              text, count = pattern.subn(replacement, text, count=1)
+              if count != 1:
+                  raise SystemExit("Could not safely replace the existing timestamp marker.")
+          elif start in text or end in text:
+              raise SystemExit("README contains an incomplete maintenance timestamp marker.")
+          else:
+              text = text.rstrip() + (
+                  "\n\n## Daily repository maintenance\n\n"
+                  + replacement
+                  + "\n"
+              )
+
+          path.write_text(text, encoding="utf-8")
+          PY
+
+            encoded="$(base64 --wrap=0 "$RUNNER_TEMP/readme.md")"
+            payload="$(jq -n \
+              --arg message "chore: refresh daily maintenance timestamp" \
+              --arg content "$encoded" \
+              --arg sha "$sha" \
+              --arg branch "$target_branch" \
+              --arg name "github-actions[bot]" \
+              --arg email "41898282+github-actions[bot]@users.noreply.github.com" \
+              '{message:$message,content:$content,sha:$sha,branch:$branch,author:{name:$name,email:$email},committer:{name:$name,email:$email}}')"
+
+            gh api --method PUT "repos/$repository/contents/$path" --input - <<<"$payload" >/dev/null
+          }
+
+          for repository in "${repos[@]}"; do
+            echo "::group::$repository"
+            default_branch="$(gh api "repos/$repository" --jq '.default_branch' 2>/dev/null)" || {
+              echo "::error::Cannot read repository metadata."
+              failed=$((failed + 1))
+              echo "::endgroup::"
+              continue
+            }
+
+            readme_json="$(gh api "repos/$repository/readme?ref=$default_branch" 2>/dev/null)" || {
+              echo "::warning::No readable README on $default_branch; skipped."
+              skipped=$((skipped + 1))
+              echo "::endgroup::"
+              continue
+            }
+
+            if update_readme "$repository" "$default_branch" "$readme_json" 2>/dev/null; then
+              echo "Updated $default_branch directly."
+              updated=$((updated + 1))
+              echo "::endgroup::"
+              continue
+            fi
+
+            echo "Default branch rejected direct update; preparing a maintenance PR."
+            open_pr="$(gh pr list --repo "$repository" --state open --head "ViviBeri:$branch" --json number --jq '.[0].number // empty' 2>/dev/null || true)"
+
+            if [[ -z "$open_pr" ]]; then
+              base_sha="$(gh api "repos/$repository/git/ref/heads/$default_branch" --jq '.object.sha' 2>/dev/null)" || {
+                echo "::error::Cannot read default branch SHA."
+                failed=$((failed + 1))
+                echo "::endgroup::"
+                continue
+              }
+
+              branch_sha="$(gh api "repos/$repository/git/ref/heads/$branch" --jq '.object.sha' 2>/dev/null || true)"
+              if [[ -n "$branch_sha" ]]; then
+                gh api --method PATCH "repos/$repository/git/refs/heads/$branch" \
+                  -f sha="$base_sha" -F force=true >/dev/null 2>&1 || {
+                    echo "::error::Cannot reset the bot-owned maintenance branch."
+                    failed=$((failed + 1))
+                    echo "::endgroup::"
+                    continue
+                  }
+              else
+                gh api --method POST "repos/$repository/git/refs" \
+                  -f ref="refs/heads/$branch" -f sha="$base_sha" >/dev/null 2>&1 || {
+                    echo "::error::Cannot create the maintenance branch."
+                    failed=$((failed + 1))
+                    echo "::endgroup::"
+                    continue
+                  }
+              fi
+            fi
+
+            branch_readme="$(gh api "repos/$repository/readme?ref=$branch" 2>/dev/null)" || {
+              echo "::error::Cannot read README from the maintenance branch."
+              failed=$((failed + 1))
+              echo "::endgroup::"
+              continue
+            }
+
+            if ! update_readme "$repository" "$branch" "$branch_readme" 2>/dev/null; then
+              echo "::error::Cannot update README on the maintenance branch."
+              failed=$((failed + 1))
+              echo "::endgroup::"
+              continue
+            fi
+
+            if [[ -z "$open_pr" ]]; then
+              if gh pr create --repo "$repository" --base "$default_branch" --head "$branch" \
+                --title "chore: refresh daily maintenance timestamp" \
+                --body "Updates the README maintenance timestamp in Asia/Kolkata time. This records an automated repository check only; it does not claim new development activity."; then
+                pull_requests=$((pull_requests + 1))
+              else
+                echo "::error::Timestamp committed to branch, but PR creation failed."
+                failed=$((failed + 1))
+              fi
+            else
+              echo "Updated existing maintenance PR #$open_pr."
+              pull_requests=$((pull_requests + 1))
+            fi
+            echo "::endgroup::"
+          done
+
+          echo "Summary: $updated direct updates; $pull_requests maintenance PRs; $skipped skipped; $failed failures."
+          if [[ "$failed" -gt 0 ]]; then
+            exit 1
+          fi
